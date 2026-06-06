@@ -1,5 +1,6 @@
 .env
 .streamlit/secrets.toml
+.claude/
 __pycache__/
 *.py[cod]
 18_streamlit_run.log
