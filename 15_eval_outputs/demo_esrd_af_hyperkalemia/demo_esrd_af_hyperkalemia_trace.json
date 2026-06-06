@@ -1,0 +1,171 @@
+{
+  "case_file": "10_demo_patient_case.txt",
+  "pubmed": {
+    "entity_count": 14,
+    "task_count": 6,
+    "graph_edge_count": 140,
+    "context_count": 28,
+    "task_edge_counts": {
+      "risk_prognosis": 12,
+      "dialysis_prescription": 12,
+      "anemia": 1,
+      "electrolyte_ckd_mbd": 2,
+      "vascular_access": 12,
+      "anticoagulation_medication": 0
+    },
+    "entities": [
+      {
+        "entity_key": "hb",
+        "entity_name": "Hb",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "hb"
+      },
+      {
+        "entity_key": "albumin",
+        "entity_name": "albumin",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "白蛋白"
+      },
+      {
+        "entity_key": "creatinine",
+        "entity_name": "creatinine",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "肌酐"
+      },
+      {
+        "entity_key": "potassium",
+        "entity_name": "potassium",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "血钾"
+      },
+      {
+        "entity_key": "atrial fibrillation",
+        "entity_name": "atrial fibrillation",
+        "entity_type": "Disease",
+        "matched_text": "房颤"
+      },
+      {
+        "entity_key": "diabetes",
+        "entity_name": "diabetes",
+        "entity_type": "Disease",
+        "matched_text": "糖尿病"
+      },
+      {
+        "entity_key": "end-stage renal disease",
+        "entity_name": "end-stage renal disease",
+        "entity_type": "Disease",
+        "matched_text": "终末期肾病"
+      },
+      {
+        "entity_key": "heart failure",
+        "entity_name": "heart failure",
+        "entity_type": "Disease",
+        "matched_text": "心力衰竭"
+      },
+      {
+        "entity_key": "hypertension",
+        "entity_name": "hypertension",
+        "entity_type": "Disease",
+        "matched_text": "高血压"
+      },
+      {
+        "entity_key": "type 2 diabetes mellitus",
+        "entity_name": "type 2 diabetes mellitus",
+        "entity_type": "Disease",
+        "matched_text": "2型糖尿病"
+      },
+      {
+        "entity_key": "apixaban",
+        "entity_name": "apixaban",
+        "entity_type": "Drug_Chemical",
+        "matched_text": "阿哌沙班"
+      },
+      {
+        "entity_key": "dialysis",
+        "entity_name": "dialysis",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "透析"
+      },
+      {
+        "entity_key": "hemodialysis",
+        "entity_name": "hemodialysis",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "血液透析"
+      },
+      {
+        "entity_key": "maintenance hemodialysis",
+        "entity_name": "maintenance hemodialysis",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "维持性血液透析"
+      }
+    ]
+  },
+  "pdf": {
+    "entity_count": 9,
+    "task_counts": {
+      "risk_prognosis": 8,
+      "dialysis_prescription": 8,
+      "anemia": 8,
+      "electrolyte_ckd_mbd": 8,
+      "vascular_access": 8,
+      "anticoagulation_medication": 8
+    },
+    "entities": [
+      {
+        "entity_key": "白蛋白",
+        "entity_name": "白蛋白",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "白蛋白"
+      },
+      {
+        "entity_key": "血红蛋白",
+        "entity_name": "血红蛋白",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "Hb"
+      },
+      {
+        "entity_key": "心力衰竭",
+        "entity_name": "心力衰竭",
+        "entity_type": "Disease",
+        "matched_text": "心力衰竭"
+      },
+      {
+        "entity_key": "糖尿病",
+        "entity_name": "糖尿病",
+        "entity_type": "Disease",
+        "matched_text": "2型糖尿病"
+      },
+      {
+        "entity_key": "终末期肾病",
+        "entity_name": "终末期肾病",
+        "entity_type": "Disease",
+        "matched_text": "终末期肾病"
+      },
+      {
+        "entity_key": "高血压",
+        "entity_name": "高血压",
+        "entity_type": "Disease",
+        "matched_text": "高血压"
+      },
+      {
+        "entity_key": "并发症",
+        "entity_name": "并发症",
+        "entity_type": "Outcome",
+        "matched_text": "并发症"
+      },
+      {
+        "entity_key": "维持性血液透析",
+        "entity_name": "维持性血液透析",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "维持性血液透析"
+      },
+      {
+        "entity_key": "血液透析",
+        "entity_name": "血液透析",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "血液透析"
+      }
+    ]
+  },
+  "report_file": "15_eval_outputs\\demo_esrd_af_hyperkalemia\\demo_esrd_af_hyperkalemia_report.md"
+}

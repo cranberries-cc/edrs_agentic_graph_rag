@@ -1,0 +1,27 @@
+﻿candidate_type,canonical_key,canonical_name,canonical_type,original_key,original_name,original_type,recommended_action
+alias_merge,atrial fibrillation,atrial fibrillation,Disease,,AF;atrial fibrillation,,merge_aliases
+alias_merge,ace inhibitors,ACE inhibitors,Drug_Chemical,,ACEI;ACE inhibitors;ace inhibitors,,merge_aliases
+alias_merge,angiotensin receptor blockers,angiotensin receptor blockers,Drug_Chemical,,ARBs;angiotensin receptor blockers,,merge_aliases
+alias_merge,end-stage renal disease,end-stage renal disease,Disease,,end-stage renal disease;end-stage kidney disease,,merge_aliases
+alias_merge,type 2 diabetes mellitus,type 2 diabetes mellitus,Disease,,T2DM;type 2 diabetes;type 2 diabetes mellitus,,merge_aliases
+alias_merge,cardiovascular disease,cardiovascular disease,Disease,,CVD;cardiovascular disease,,merge_aliases
+alias_merge,major adverse cardiovascular events,major adverse cardiovascular events,Outcome,,MACE;major adverse cardiovascular events,,merge_aliases
+alias_merge,arteriovenous fistula,arteriovenous fistula,Procedure_Treatment,,AVF;arteriovenous fistula,,merge_aliases
+alias_merge,arteriovenous graft,arteriovenous graft,Procedure_Treatment,,AVG;arteriovenous graft,,merge_aliases
+alias_merge,central venous catheter,central venous catheter,Procedure_Treatment,,CVC;central venous catheter,,merge_aliases
+alias_merge,automated peritoneal dialysis,automated peritoneal dialysis,Procedure_Treatment,,APD;automated peritoneal dialysis,,merge_aliases
+alias_merge,continuous ambulatory peritoneal dialysis,continuous ambulatory peritoneal dialysis,Procedure_Treatment,,CAPD;continuous ambulatory peritoneal dialysis,,merge_aliases
+alias_merge,c-reactive protein,C-reactive protein,Biomarker_LabIndicator,,CRP;C-reactive protein;c-reactive protein,,merge_aliases
+alias_merge,parathyroid hormone,parathyroid hormone,Biomarker_LabIndicator,,PTH;parathyroid hormone,,merge_aliases
+alias_merge,intact parathyroid hormone,intact parathyroid hormone,Biomarker_LabIndicator,,iPTH;intact parathyroid hormone,,merge_aliases
+alias_merge,kidney transplantation,kidney transplantation,Procedure_Treatment,,kidney transplant;kidney transplantation;renal transplantation,,merge_aliases
+type_correction,albumin,albumin,Biomarker_LabIndicator,albumin,albumin,Drug_Chemical,correct_entity_type
+type_correction,calcium,calcium,Biomarker_LabIndicator,calcium,calcium,Drug_Chemical,correct_entity_type
+type_correction,creatinine,creatinine,Biomarker_LabIndicator,creatinine,creatinine,Drug_Chemical,correct_entity_type
+type_correction,cystatin c,cystatin C,Biomarker_LabIndicator,cystatin c,cystatin C,Drug_Chemical,correct_entity_type
+type_correction,phosphate,phosphate,Biomarker_LabIndicator,phosphate,phosphate,Drug_Chemical,correct_entity_type
+type_correction,phosphorus,phosphorus,Biomarker_LabIndicator,phosphorus,phosphorus,Drug_Chemical,correct_entity_type
+type_correction,potassium,potassium,Biomarker_LabIndicator,potassium,potassium,Drug_Chemical,correct_entity_type
+type_correction,sodium,sodium,Biomarker_LabIndicator,sodium,sodium,Drug_Chemical,correct_entity_type
+type_correction,urea,urea,Biomarker_LabIndicator,urea,urea,Drug_Chemical,correct_entity_type
+type_correction,uric acid,uric acid,Biomarker_LabIndicator,uric acid,uric acid,Drug_Chemical,correct_entity_type

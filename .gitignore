@@ -1,0 +1,6 @@
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+18_streamlit_run.log
+18_streamlit_run.err.log

@@ -1,0 +1,235 @@
+{
+  "patient": {
+    "name": "当前病例",
+    "age": "68",
+    "sex": "男"
+  },
+  "board_rows": [
+    {
+      "issue_id": "volume_bp",
+      "clinical_issue": "容量/血压与透析处方",
+      "patient_fact": "病例未提供完整透析处方/容量数据",
+      "agent_judgment": "需要结合连续血压、透析间期体重和症状判断容量/脱水策略；当前证据不能单独决定处方调整。",
+      "evidence_source": "PubMed 11 条(core 11)；PDF 8 条(guideline_consensus:5/guideline_plus_label:3)",
+      "missing_information": "透析间期体重增长；血压趋势；低血压症状；干体重",
+      "risk_level": "中",
+      "task_id": "dialysis_prescription",
+      "pubmed_edge_count": 11,
+      "pdf_evidence_count": 8,
+      "top_evidence": [
+        {
+          "source": "PubMed",
+          "triple": "end-stage renal disease REQUIRES maintenance hemodialysis",
+          "tier": "core",
+          "role": "REQUIRES",
+          "snippet": "METHODS: Using the database of Hemodialysis Center in Taizhou Second People's Hospital, 268 ESRD patients undergoing maintenance hemodialysis (MHD) f..."
+        },
+        {
+          "source": "PubMed",
+          "triple": "renal failure REQUIRES dialysis",
+          "tier": "core",
+          "role": "REQUIRES",
+          "snippet": "It is the most common inherited cause of end-stage renal failure, with more than 50% of patients requiring dialysis by the age of 60 years."
+        },
+        {
+          "source": "guideline consensus",
+          "triple": "维持性血液透析 TREATS 高血压",
+          "tier": "core",
+          "role": "treatment_or_indication",
+          "snippet": "2015 年 《 中国血液透析充分性临床实践指南 》 提出维持性血液透析患者高血压控制的靶目标 ： 透析前收缩压＜ 160 mmHg 。"
+        },
+        {
+          "source": "guideline consensus",
+          "triple": "血液透析 TREATS 高血压",
+          "tier": "supporting",
+          "role": "treatment_or_indication",
+          "snippet": "来自接受阿替洛尔和赖诺普利治疗的血液透析患者高血压 ( hemodialysis pa - tients treated with Atenolol and Lisinopril ， HDPAL) 研究表明 ： 将家庭收缩压降低到 140 mmHg •• 567 。"
+        }
+      ]
+    },
+    {
+      "issue_id": "anemia",
+      "clinical_issue": "贫血与 ESA/铁代谢",
+      "patient_fact": "Hb/HGB 90 g/L",
+      "agent_judgment": "存在贫血管理关注点；PDF/指南可支持 Hb 监测和 ESA 相关证据，但剂量调整需铁代谢、Hb 趋势和本地规范。",
+      "evidence_source": "PubMed 1 条(core 1)；PDF 8 条(guideline_consensus:7/guideline_plus_label:1)",
+      "missing_information": "铁蛋白；转铁蛋白饱和度；ESA；Hb 趋势",
+      "risk_level": "中",
+      "task_id": "anemia",
+      "pubmed_edge_count": 1,
+      "pdf_evidence_count": 8,
+      "top_evidence": [
+        {
+          "source": "PubMed",
+          "triple": "Hb ASSOCIATED_WITH mortality",
+          "tier": "core",
+          "role": "ASSOCIATED_WITH",
+          "snippet": "Lower Hb levels were significantly associated with increased mortality risk (p for trend < 0.01)."
+        },
+        {
+          "source": "guideline plus label",
+          "triple": "慢性肾脏病 REQUIRES 血红蛋白",
+          "tier": "core",
+          "role": "monitoring_requirement",
+          "snippet": "TREAT 研究是 1 项多中心 、 随机 、 对照试验 ， 涉及 4038 例中度贫血的糖尿病 CKD 患者 ， 试验组应用达依泊汀 - α ， 治疗目标 Hb 水平为 130 g/L ， 对照组为安慰剂 ， Hb 目标值为 90 g/L ， 结果未能显示目标 Hb 水平为 130 g/L 对心..."
+        },
+        {
+          "source": "guideline consensus",
+          "triple": "促红细胞生成素 IMPROVES 血红蛋白",
+          "tier": "core",
+          "role": "lab_effect",
+          "snippet": "2021 年 《 中国肾性贫血诊治临床实践指南 》 中推荐 ： 高剂量 ESAs 增加心血管事件 、 死亡及肿瘤复发风险 ， Hb ≥ 90 g/L 合并 HF 的 CKD 患者不建议使用 ESAs 治疗 [ 122 ] 。"
+        }
+      ]
+    },
+    {
+      "issue_id": "ckd_mbd",
+      "clinical_issue": "钾钙磷与 CKD-MBD",
+      "patient_fact": "K 5.8 mmol/L",
+      "agent_judgment": "钾钙磷/CKD-MBD 需要结合本例化验、PTH、25-OH 维生素D和用药清单；图谱证据只做风险和监测提示。",
+      "evidence_source": "PubMed 2 条(core 2)；PDF 8 条(guideline_plus_label:6/drug_label:2)",
+      "missing_information": "PTH；25-OH；钙磷乘积；磷结合剂；活性维D",
+      "risk_level": "中",
+      "task_id": "electrolyte_ckd_mbd",
+      "pubmed_edge_count": 2,
+      "pdf_evidence_count": 8,
+      "top_evidence": [
+        {
+          "source": "PubMed",
+          "triple": "potassium ASSOCIATED_WITH chronic kidney disease",
+          "tier": "core",
+          "role": "ASSOCIATED_WITH",
+          "snippet": "BACKGROUND: Lower potassium intake is associated with a higher risk of chronic kidney disease (CKD) in the general population."
+        },
+        {
+          "source": "PubMed",
+          "triple": "hemodialysis ASSOCIATED_WITH phosphate",
+          "tier": "core",
+          "role": "ASSOCIATED_WITH",
+          "snippet": "Conversely, dialysis modality (OL-HDF vs HD) and substitution volume were not significantly associated with phosphate removal."
+        },
+        {
+          "source": "guideline plus label",
+          "triple": "高钙血症 REQUIRES 血清钙",
+          "tier": "core",
+          "role": "monitoring_requirement",
+          "snippet": "因此用中毒剂量的普通维生素 D 代替活性维生素 D 或其类似物时 ，需严密监测血钙 ，慎防高钙血症的发生 。"
+        },
+        {
+          "source": "drug label",
+          "triple": "血液透析 TREATS 高磷血症",
+          "tier": "core",
+          "role": "treatment_or_indication",
+          "snippet": "• 在中国血液透析患者中，碳酸司维拉姆与安慰剂的平行试验在一个双盲、安慰剂对照试验中，205名在为期 2周磷结合剂洗脱期后出现高磷血症（血清磷水平> 1.78 mmol/L[5.5mg/dL]）的中国血液透析患者随机接受为期 8周的碳酸司维拉姆 （N=135）或安慰剂（N=70）治疗。"
+        }
+      ]
+    },
+    {
+      "issue_id": "vascular_access",
+      "clinical_issue": "血管通路/内瘘",
+      "patient_fact": "病例未提供明确血管通路类型/检查记录",
+      "agent_judgment": "血管通路证据较多，适合作为透前检查清单提示；仍需现场通路体征和穿刺/血流记录。",
+      "evidence_source": "PubMed 2 条(core 2)；PDF 8 条(guideline_consensus:8)",
+      "missing_information": "震颤；杂音；穿刺；渗血；感染；狭窄；血流量",
+      "risk_level": "中",
+      "task_id": "vascular_access",
+      "pubmed_edge_count": 2,
+      "pdf_evidence_count": 8,
+      "top_evidence": [
+        {
+          "source": "PubMed",
+          "triple": "end-stage renal disease REQUIRES hemodialysis",
+          "tier": "core",
+          "role": "REQUIRES",
+          "snippet": "INTRODUCTION: This meta-analysis seeks to evaluate the efficacy of direct oral anticoagulants (DOACs) versus vitamin K antagonists (VKA) in individua..."
+        },
+        {
+          "source": "PubMed",
+          "triple": "end-stage renal disease REQUIRES arteriovenous fistula",
+          "tier": "core",
+          "role": "REQUIRES",
+          "snippet": "METHODS: We included all ESRD patients undergoing first-time AVF creation between March and August 2024 at Haidian Hospital, Beijing (n = 249)."
+        },
+        {
+          "source": "guideline consensus",
+          "triple": "内瘘功能不良 REQUIRES 维持性血液透析",
+          "tier": "supporting",
+          "role": "treatment_requirement",
+          "snippet": "② 维持性血液透析患者通路失功 ： 当维持性血液透析患者的自体动静脉内瘘 、 人工血管移植物或隧道式导管不能提供满足透析处方需求的血流量或因感染等原因无法继续使用时 ， 需要建立临时血管通路时"
+        },
+        {
+          "source": "guideline consensus",
+          "triple": "内瘘功能不良 REQUIRES 血液透析",
+          "tier": "supporting",
+          "role": "treatment_requirement",
+          "snippet": "② 维持性血液透析患者通路失功 ： 当维持性血液透析患者的自体动静脉内瘘 、 人工血管移植物或隧道式导管不能提供满足透析处方需求的血流量或因感染等原因无法继续使用时 ， 需要建立临时血管通路时"
+        }
+      ]
+    },
+    {
+      "issue_id": "anticoag_medication",
+      "clinical_issue": "抗凝与用药安全",
+      "patient_fact": "阿哌沙班",
+      "agent_judgment": "存在抗凝/用药安全关注点；当前图谱不能自动判断具体剂量适宜性，必须回到原说明书、指南和本地规范。",
+      "evidence_source": "未召回足够证据",
+      "missing_information": "过敏史；透析器凝血；出血史；血小板；压迫时间",
+      "risk_level": "高",
+      "task_id": "anticoagulation_medication",
+      "pubmed_edge_count": 0,
+      "pdf_evidence_count": 0,
+      "top_evidence": []
+    },
+    {
+      "issue_id": "diabetes_comorbidity",
+      "clinical_issue": "糖尿病/合并症风险",
+      "patient_fact": "2型糖尿病；高血压；房颤；心力衰竭",
+      "agent_judgment": "糖尿病/高血压/心血管合并症用于总体风险分层；不能据此直接推断个体预后或调整用药。",
+      "evidence_source": "PubMed 8 条(core 8)；PDF 8 条(guideline_consensus:6/guideline_plus_label:2)",
+      "missing_information": "HbA1c；血糖；低血糖；降糖药",
+      "risk_level": "中",
+      "task_id": "risk_prognosis",
+      "pubmed_edge_count": 8,
+      "pdf_evidence_count": 8,
+      "top_evidence": [
+        {
+          "source": "PubMed",
+          "triple": "end-stage renal disease INCREASES_RISK_OF mortality",
+          "tier": "core",
+          "role": "INCREASES_RISK_OF",
+          "snippet": "BACKGROUND: Patients with end-stage renal disease (ESRD) face a significantly elevated risk of cardiovascular morbidity and mortality, with left vent..."
+        },
+        {
+          "source": "PubMed",
+          "triple": "type 2 diabetes mellitus INCREASES_RISK_OF complications",
+          "tier": "core",
+          "role": "INCREASES_RISK_OF",
+          "snippet": "BACKGROUND: People living with alcohol use disorder (AUD) who develop type 2 diabetes (T2DM) may be at higher risk of diabetes complications."
+        },
+        {
+          "source": "guideline plus label",
+          "triple": "慢性肾脏病 CAUSES 心力衰竭",
+          "tier": "core",
+          "role": "risk_or_complication",
+          "snippet": "CKD 合并 LVH 的患者发生心力衰竭 (heart failure,HF) 、 心律失常及死亡风险均明显增加 [ 17 - 19 ] 。"
+        },
+        {
+          "source": "guideline plus label",
+          "triple": "慢性肾脏病 REQUIRES 血红蛋白",
+          "tier": "core",
+          "role": "monitoring_requirement",
+          "snippet": "TREAT 研究是 1 项多中心 、 随机 、 对照试验 ， 涉及 4038 例中度贫血的糖尿病 CKD 患者 ， 试验组应用达依泊汀 - α ， 治疗目标 Hb 水平为 130 g/L ， 对照组为安慰剂 ， Hb 目标值为 90 g/L ， 结果未能显示目标 Hb 水平为 130 g/L 对心..."
+        }
+      ]
+    }
+  ],
+  "linked_entities": {
+    "pubmed_count": 14,
+    "pdf_count": 9
+  },
+  "usage_constraints": [
+    "本 Board 是证据召回和风险提示，不是医嘱。",
+    "具体剂量、禁忌、透析相关调整和给药时机必须回到原说明书、指南、本地规范和医生判断。",
+    "ASSOCIATED_WITH 只表示相关，不能表述为因果。",
+    "context-only 证据不能参与路径推理，只能作为解释或证据不足提示。"
+  ]
+}

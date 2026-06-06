@@ -1,0 +1,205 @@
+# 三元组质量控制进度
+
+## 2026-06-03
+- 创建质量控制计划文件。
+- 原始数据文件：`04_clean_triple_summary_esrd.csv`。
+- 数据体检首次内联 Python 命令因 PowerShell here-string 终止符格式失败，已切换执行方式。
+- 完成数据体检：确认无空值/无自环，但存在大量重复 key 和反向冲突。
+- 补充检查低证据规模、谓词-类型组合和对称关系反向重复。
+- 检查实体层噪声：确认大小写变体、单位节点和短实体歧义。
+- 编写并运行 `quality_control_triples.py`。
+- 生成 `05_triple_qc_flagged_esrd.csv`、`05_triple_qc_pass_esrd.csv`、`05_triple_qc_review_esrd.csv`、`05_triple_qc_drop_candidates_esrd.csv`、`05_reverse_conflict_pairs_esrd.csv`、`05_triple_qc_report.md`。
+- 抽样确认：高频反向因果进入 review，单位节点进入 drop_candidate，对称关系反向重复只保留一个规范方向。
+- 用户要求继续判断 `keep` 和 `keep_low_evidence` 后进入下一步；新增阶段 6。
+- 编写并运行 `decide_graph_edges.py`：生成 core/supporting/context-only 三层入图判定。
+- 加严低证据语义风险规则：将 `IMPROVES` 不良结局、非干预主体变化关系等降为 context-only。
+- 编写并运行 `build_pubmed_graph_files.py`：生成 PubMed 图谱节点、主图边和 context-only 证据池。
+- 用户要求建图并希望展示更好看直观；新增阶段 8。
+- 编写并运行 `create_graph_outputs.py`，生成交互 HTML、GraphML、Neo4j Cypher 和建图摘要。
+- 验证 GraphML XML 可解析，HTML 内联 JavaScript 语法可解析。本机未安装 Playwright/Puppeteer，未做自动截图。
+- 下载 Cytoscape.js 和 lucide 到本地 `assets`，重新生成 HTML 并验证本地脚本引用。
+- 用户要求先检查图谱是否合理再进入下一步；新增阶段 9。
+- 完成图结构初查：端点完整、无自环、无重复边、无当前主图内同谓词反向冲突，整图连通。
+- 初查发现主要风险在实体类型和关系语义，而不是结构完整性。
+- 完成语义抽查：发现 `IMPROVES/REDUCES` 语义反向、Outcome->REQUIRES、TREATS->Outcome、实验室指标当药物等问题，需要生成 curated graph。
+- 编写并运行 `audit_and_curate_graph.py`：694 条可疑边移入 context-only，节点从 256 合并/修正为 238，主图边从 3690 降为 2787。
+- 验证 curated graph：无缺失端点、自环、重复边、同谓词反向冲突；语义风险规则复扫残留为 0。
+- 进入下一步：基于 curated graph 构建 Graph RAG 检索原型。
+- 编写 `10_graph_rag_retriever.py` 和 `10_demo_patient_case.txt`，生成 `10_demo_evidence_pack.md`。
+- 修正检索策略：过滤 context-only 中审计移出或高风险谓词的证据，并按风险/治疗/实验室/关联分组均衡召回。
+- 验证 demo：识别 14 个实体，召回 80 条图谱边和 16 条 context-only 证据；context-only 段无低证据治疗/因果类谓词。
+- 读取 `患者A_透析前诊疗资料与处方总结.md`，预运行生成 `11_patientA_evidence_pack_pre_alias.md`。
+- 为患者A补充中文别名映射后正式生成 `11_patientA_evidence_pack.md`；识别实体从 10 个提升到 20 个。
+- 用户要求进行下一步 Agentic Graph RAG；新增阶段 12。
+- 编写并运行 `12_agentic_graph_rag.py`：实现病例结构化、实体链接、查询规划、证据检索、证据质控和报告生成 6 个 agent。
+- 生成 `12_patientA_agentic_graph_rag_report.md` 和 `12_patientA_agent_trace.json`。
+- 患者A Agentic Graph RAG 运行结果：识别实体 20 个，生成任务 6 个，候选主图边 140 条，context-only 证据 28 条。
+- 复核抗凝/用药任务：过滤肝素涂层导管等间接证据后，低分子量肝素钠透析抗凝剂量证据为 `insufficient`。
+- 运行 `python -m py_compile 12_agentic_graph_rag.py 10_graph_rag_retriever.py`，语法检查通过。
+- 用户补充 `ckd_pdf_triple_summary.csv`，作为说明书/PDF 三元组来源。
+- 完成 PDF 三元组体检：1169 条，其中 `指南共识` 867 条、`药品说明书` 277 条、混合来源 25 条；`source_doc_count=1 且 mention_count=1` 共 938 条。
+- 编写并运行 `13_process_pdf_triples.py`，生成 `13_pdf_triple_qc_flagged.csv`、`13_pdf_graph_nodes.csv`、`13_pdf_graph_edges.csv`、`13_pdf_context_evidence_pool.csv`、`13_pdf_triple_qc_report.md`。
+- 针对 PDF 语境调整 QC：将 `REQUIRES + 实验室指标` 解释为监测需求，将说明书 `Drug_Chemical CAUSES Disease/Outcome` 解释为不良反应候选。
+- 发现并降级多个说明书/指南语境误抽：`高钙血症 REQUIRES 骨化三醇`、`超敏反应 REQUIRES 左卡尼汀`、`肝素 TREATS 感染`、`癫痫 REQUIRES 左卡尼汀` 等。
+- 最终 PDF 图谱节点 118 个、主图边 487 条、context/review 证据 682 条；验证无缺失端点、自环和重复 directed SPO。
+- 编写并运行 `14_agentic_graph_rag_with_pdf.py`，在患者A Agentic Graph RAG 中加入 PDF/说明书/指南证据补充。
+- 生成 `14_patientA_agentic_graph_rag_with_pdf_report.md` 和 `14_patientA_agentic_graph_rag_with_pdf_trace.json`。
+- 患者A综合运行结果：PubMed 实体 20 个，PDF 实体 17 个；6 个任务均有 PDF 证据补充。
+- 综合报告结论：PDF 证据补足促红素/贫血、钙磷监测、血管通路和肝素/血栓形成证据；仍未检出低分子量肝素钠 2000 IU 的直接说明书剂量证据。
+- 运行 `python -m py_compile 14_agentic_graph_rag_with_pdf.py 13_process_pdf_triples.py 12_agentic_graph_rag.py 10_graph_rag_retriever.py`，语法检查通过。
+
+## 2026-06-04
+- 用户要求继续；进入阶段 15：病例评估集与质量评分。
+- 新增 `15_case_eval_set.json`，包含患者A和 demo ESRD/房颤/高钾/贫血病例。
+- 新增 `15_run_case_evaluation.py`，批量运行综合 Agentic Graph RAG 并按 report/trace 自动评分。
+- 首轮评估发现规则误报：将“不能判断剂量适宜性”误判为“剂量适宜”，将“相关不能当因果”警告误判为因果宣称；已调整安全正则。
+- 首轮评估还发现真实缺陷：demo 病例报告串入患者A硬编码信息，如 `HGB 100`、`Pi 1.81`、`低分子量肝素钠 2000 IU`。
+- 修改 `12_agentic_graph_rag.py`：查询问题、任务解读、抗凝空证据提示改为基于病例动态生成；贫血任务加入 `hb` focus；抗凝任务支持 `apixaban/warfarin/DOAC`。
+- 修改 `14_agentic_graph_rag_with_pdf.py`：PDF 用药核查按病例文本动态显示，移除全局患者A固定药物剂量约束。
+- 修改 `15_run_case_evaluation.py`：加入病例级禁止词检查，用于发现多病例信息串线。
+- 重跑 `15_run_case_evaluation.py`，生成 `15_case_evaluation_results.json`、`15_agent_quality_score.md` 和 `15_eval_outputs/`。
+- 当前内容评分平均分 100.0；患者A和 demo 病例均通过实体召回、关键概念、缺失信息、来源分层和安全边界检查。
+- 健康检查保留一个提醒：demo 的 PubMed-only 贫血任务召回 1 条，低于阈值 3 条；PDF 证据可补足，但 PubMed Hb/贫血归一化仍可加强。
+- 运行 `python -m py_compile 15_run_case_evaluation.py 14_agentic_graph_rag_with_pdf.py 12_agentic_graph_rag.py`，语法检查通过。
+- 用户要求继续；进入阶段 16：Clinical Decision Board。
+- 新增 `16_clinical_decision_board.py`，复用现有 PubMed + PDF Agentic Graph RAG 结果，生成临床问题清单式 Board。
+- 生成 `16_patientA_clinical_decision_board.md` 和 `16_patientA_clinical_decision_board.json`。
+- 患者A Board 包含 6 个问题行：容量/血压与透析处方、贫血与 ESA/铁代谢、钾钙磷与 CKD-MBD、血管通路/内瘘、抗凝与用药安全、糖尿病/合并症风险。
+- 批量运行 `python 16_clinical_decision_board.py --eval-set 15_case_eval_set.json`，生成 `16_eval_outputs/patientA_decision_board.md` 和 `16_eval_outputs/demo_esrd_af_hyperkalemia_decision_board.md`。
+- 验证患者A Board：JSON 中 `board_rows=6`，PubMed 实体 20 个，PDF 实体 17 个。
+- 验证 demo Board：未检出患者A禁止词串线；阿哌沙班抗凝行显示“未召回足够证据”，证据对齐段显示“未召回可展示证据”。
+- 运行 `python -m py_compile 16_clinical_decision_board.py 14_agentic_graph_rag_with_pdf.py 12_agentic_graph_rag.py`，语法检查通过。
+- 清理本次语法检查产生的 `__pycache__`。
+- 用户要求先做一版交互式展板；进入阶段 17。
+- 新增 `17_create_interactive_decision_board.py`，读取 `16_patientA_clinical_decision_board.json` 和 `16_eval_outputs/*_decision_board.json`，生成离线 HTML 展板。
+- 生成 `17_interactive_clinical_decision_board.html`，内嵌患者A和 demo 两个病例，每个病例 6 个临床问题。
+- 展板支持病例切换、关键词检索、风险筛选、来源筛选、问题点击切换、摘要复制、缺失信息勾选和证据三元组小图。
+- 首次 HTML 检查发现 Python 模板非 raw string 导致 JS 引号转义丢失，已改为 raw template 并重新生成。
+- 首次 Chrome headless 截图发现问题卡/证据卡因按钮默认 `white-space: nowrap` 产生横向溢出，已为问题卡、证据卡和缺失信息项启用换行。
+- 验证 `python -m py_compile 17_create_interactive_decision_board.py` 通过。
+- 验证 HTML 内嵌数据：2 个病例，默认 `patientA`，两个病例均有 6 个 Board 行。
+- 验证内联 JavaScript：Node `--check` 通过。
+- 使用 Chrome headless 打开本地 HTML 并生成 `17_interactive_board_screenshot.png`；截图确认首屏正常渲染。
+- 清理 Chrome 临时 profile 和 Python `__pycache__`。
+- 用户反馈 `17_interactive_clinical_decision_board.html` 页面不理想：字体重叠、输入输出不清楚，且后续希望部署到 Streamlit；进入阶段 18。
+- 新增 `18_streamlit_app.py`，以 Streamlit 形式重构展示逻辑：病例输入、流程总览、Query形成、多源融合、PubMed/PDF图谱和最终输出四个过程页。
+- Streamlit 应用支持患者A、demo 示例病例和自定义病例输入；自定义病例点击运行后会实时执行完整 Agentic Graph RAG。
+- 新增 `18_streamlit_smoke_test.py`，用于验证 app 核心链路，不依赖浏览器交互。
+- 新增 `requirements.txt`，包含 Streamlit 部署需要的 `streamlit`、`pandas`、`plotly`、`networkx`。
+- 生成 `18_streamlit_patientA_result.json` 和 `18_streamlit_demo_result.json`，作为默认示例预计算结果，避免首屏自动跑完整 Agent 导致加载慢。
+- `18_streamlit_app.py` 使用 Sankey 展示“病例输入 -> 结构化事实 -> Query规划 -> PubMed/PDF图谱 -> 融合质控 -> Board输出”的证据流。
+- 图谱页加入 PubMed curated graph 与 PDF/说明书图谱的全库概览、按临床问题召回子图和 top evidence 三元组融合图。
+- 首次并行运行 `py_compile` 和 smoke test 时出现 `__pycache__` 写入竞争 WinError 5；清理缓存后改为顺序运行，编译通过。
+- 运行 `python 18_streamlit_smoke_test.py` 通过：demo 病例生成 6 个 Board 行、6 个 Query 任务、PubMed 实体 14 个、PDF 实体 9 个。
+- 启动 Streamlit 本地服务：`http://localhost:8502`，`/_stcore/health` 返回 `ok`。
+- Chrome headless 截 Streamlit 页面只捕获加载骨架，不作为最终 UI 验证；已删除误导性截图。
+- 清理 Chrome 临时 profile 和 Python `__pycache__`，保留 Streamlit 服务运行供用户打开检查。
+- 用户反馈 Streamlit v1 仍不理想：按钮不清晰、表格太多、不够直观，希望整体串起来；进入阶段 19。
+- 修改 `18_streamlit_app.py` 样式层：增大字号，提高按钮对比度，加入 stage、story-card、source-panel、final-card 等卡片布局。
+- 修改主渲染逻辑：移除主流程 tabs，改为单页连续故事线。
+- 新增叙事式渲染函数：`render_case_to_query_story`、`render_evidence_story`、`render_fusion_cards`、`render_graph_story`、`render_final_story`、`render_single_page_story`。
+- Query 形成从表格改为 Query 卡，展示任务、问题和焦点实体。
+- 多源融合从独立 tab 改为中段连续展示，包含 Sankey 证据流和每个临床问题的 PubMed/PDF 代表证据卡。
+- PubMed/PDF 图谱展示改为先看两库概览，再自动聚焦最高风险问题，减少手动点选。
+- 最终输出从 Board 表格改为 6 张决策卡，突出患者事实、风险、证据数量、Agent 判断、缺失信息和代表证据。
+- 将 Streamlit 弃用提示中的 `use_container_width=True` 机械替换为 `width="stretch"`。
+- 验证 `python -m py_compile 18_streamlit_app.py 18_streamlit_smoke_test.py` 通过。
+- 验证 `python 18_streamlit_smoke_test.py` 通过。
+- 使用 Streamlit testing 确认主流程 `tabs=0`，按钮仅保留 `运行 Agentic Graph RAG`、`恢复患者A`、`载入示例`。
+- 重启 Streamlit 本地服务，`http://localhost:8502/_stcore/health` 返回 `ok`。
+- 用户反馈患者A示例结果召回偏低；进入阶段 20。
+- 排查 `18_streamlit_patientA_result.json`、`16_patientA_clinical_decision_board.json` 和 `14_patientA_agentic_graph_rag_with_pdf_trace.json`。
+- 确认患者A真实原始召回池：PubMed 各任务合计 47 条，PDF/说明书各任务合计 48 条。
+- 确认低召回观感来自展示层压缩：Board 精选为 PubMed 32 条、PDF/说明书 47 条，最终每行只展示少量 top evidence。
+- 修改 `18_streamlit_app.py`：新增 `raw_recall_counts`、`total_raw_recall_counts`、`recall_summary`、`expanded_evidence_for_issue` 和 `focus_row_for_graph` 等函数。
+- Streamlit 流程总览改为显示原始召回池；新增召回诊断提示，解释“原始召回池 -> Board精选 -> 代表证据”的区别。
+- 多源融合卡和最终决策卡改为显示任务级原始召回数，同时保留精选数作为安全过滤结果。
+- 图谱默认聚焦策略从最高风险问题改为双源召回较完整的问题；患者A默认聚焦“容量/血压与透析处方”，召回池 PubMed 12、PDF 8。
+- 运行 `python -m py_compile 18_streamlit_app.py 18_streamlit_smoke_test.py`，通过。
+- 运行 `python 18_streamlit_smoke_test.py`，通过。
+- 重启 Streamlit 本地服务，`http://localhost:8502/_stcore/health` 返回 `ok`。
+
+## 2026-06-04 Stage 21
+- 用户指出患者A容量/血压输出“相当于 agent 什么都没判断”，并给出旧输出示例：判断只说需要结合趋势/症状，代表证据却是 ESRD 需要透析、CKD 导致贫血等背景三元组。
+- 排查确认问题在 Board 决策和展示层：旧版 `judgment()` 偏模板化，`top_evidence` 允许任务级泛证据作为代表证据进入最终卡片。
+- 修改 `16_clinical_decision_board.py`：新增病例数值解析函数，容量/血压判断读取透前/透后 SBP、透前/透后体重、干体重和设置脱水量。
+- 修改 `16_clinical_decision_board.py`：加入 evidence ranking、direct issue filtering 和 representative evidence 选择逻辑，避免泛背景三元组冒充直接决策依据。
+- 修改 `16_clinical_decision_board.py`：贫血、CKD-MBD、血管通路、抗凝、合并症问题也改为更依赖病例事实的有限判断。
+- 修改 `18_streamlit_app.py`：多源融合卡和最终决策卡改用 Board 过滤后的 `top_evidence` 展示代表证据；原始召回池只用于召回数量和图谱子图，不再直接当代表证据。
+- 运行 `python 16_clinical_decision_board.py`，重新生成 `16_patientA_clinical_decision_board.md` 和 `16_patientA_clinical_decision_board.json`。
+- 重新生成 `18_streamlit_patientA_result.json` 和 `18_streamlit_demo_result.json`。
+- 验证患者A容量/血压行：Agent 判断已包含透前 SBP 153、透后 SBP 123、体重下降 1.1 kg、透后体重较干体重 -0.1 kg、脱水 1200 ml，并给出“本次处方达到干体重附近且未见明显低血压信号”的有限判断。
+- 验证患者A容量/血压代表证据：只保留 `维持性血液透析 TREATS 高血压` 和 `血液透析 TREATS 高血压`，不再出现 `end-stage renal disease REQUIRES hemodialysis`、`renal failure REQUIRES dialysis`、`慢性肾脏病 CAUSES 贫血/心力衰竭`。
+- 运行 `python -m py_compile 16_clinical_decision_board.py 18_streamlit_app.py 18_streamlit_smoke_test.py`，通过。
+- 运行 `python 18_streamlit_smoke_test.py`，通过；输出 `smoke_ok`，Board 行数 6，任务数 6，PubMed 实体 14，PDF 实体 9。
+- 重启 Streamlit 本地服务，`http://localhost:8502/_stcore/health` 返回 `ok`。
+- 最终核对 `18_streamlit_patientA_result.json` 时第一次误用旧字段名 `issue/judgment`，触发 `KeyError`；第二次用中文字面量匹配受 PowerShell 管道编码影响，触发 `StopIteration`。改用当前字段 `clinical_issue/agent_judgment/top_evidence` 并直接读取第 0 行后确认缓存结果正确。
+- 清理本次检查产生的 `__pycache__`。
+- 运行 `git status --short` 发现当前目录不是 git 仓库；后续建议在项目根目录执行 `git init` 后提交阶段性成果。
+- 继续核对用户旧输出中的缺失信息，发现患者A已有干体重 58.5 kg，但容量/血压行仍把“干体重”列为缺失项。
+- 修改 `16_clinical_decision_board.py`：新增 `missing_terms_for_issue()`，按已抽取病例事实动态过滤缺失项；患者A容量/血压行有干体重时移除“干体重”，贫血行有 ESA/促红素时移除“ESA”。
+- 重新运行 `python 16_clinical_decision_board.py`，更新患者A Board Markdown/JSON。
+- 重新生成 `18_streamlit_patientA_result.json` 和 `18_streamlit_demo_result.json`；第一次尝试因 PowerShell 管道中文字面量路径编码导致患者A路径变成问号并报 `OSError: [Errno 22] Invalid argument`，改用 `18_streamlit_app.py` 内的 `PATIENT_A_FILE` 常量后成功。
+- 再次核对患者A容量/血压缓存：患者事实包含干体重 58.5 kg，缺失信息变为“透析间期体重增长；血压趋势；低血压症状”，代表证据仍为 `维持性血液透析 TREATS 高血压` 和 `血液透析 TREATS 高血压`。
+- 重新运行 `python -m py_compile 16_clinical_decision_board.py 18_streamlit_app.py 18_streamlit_smoke_test.py` 和 `python 18_streamlit_smoke_test.py`，通过。
+- Streamlit 重启过程中第一次命令未返回明确健康检查内容；进一步检查发现端口未监听。改用当前 Python 解释器路径重新启动后，进程 `D:\Anaconda3\python.exe -m streamlit run 18_streamlit_app.py --server.port 8502 --server.headless true` 正常监听 8502，`/_stcore/health` 返回 `ok`。
+
+## 2026-06-04 Stage 22
+- 用户决定先用一个 LLM，并提供 DeepSeek OpenAI-compatible base URL：`https://api.deepseek.com`，模型候选包括 `deepseek-v4-flash`、`deepseek-v4-pro`、`deepseek-chat`。
+- 明确设计边界：可以汇报为“三个逻辑 LLM agent”，但不应说成“三个不同大模型”；当前实现为一个 DeepSeek 模型复用三套 prompt。
+- 新增 `llm_client.py`：实现环境变量配置、OpenAI-compatible `/chat/completions` 调用、JSON 对象解析和错误处理；不依赖额外 Python 包。
+- 新增 `llm_agentic_enhancer.py`：实现 `Clinical Parser Agent`、`Graph Query Planner Agent`、`Evidence Fusion Critic Agent` 三个逻辑 agent。
+- 修改 `16_clinical_decision_board.py`：在规则 Board 生成后调用 LLM 增强层；无 API key 或 `LLM_ENABLED=0` 时自动降级并保留 `llm_enrichment` 状态字段。
+- 修改 `16_clinical_decision_board.py` Markdown 输出：新增 LLM 增强层状态，启用时展示 LLM Fusion Critic 的问题级判断。
+- 修改 `18_streamlit_app.py`：新增 LLM 状态指标、侧边栏 DeepSeek 配置说明、流程动画 LLM 步骤、Sankey 中的 DeepSeek LLM Agents 节点、Query 卡中的 LLM Query 和最终卡中的 LLM 增强判断。
+- 修改 `18_streamlit_app.py`：设置 API key 后自动绕过预计算缓存实时运行 LLM 增强；缓存签名包含 provider/base/model/enabled，但不包含 API key。
+- 修改 `18_streamlit_smoke_test.py`：测试时显式设置 `LLM_ENABLED=0`，避免本地 smoke test 产生真实 DeepSeek API 调用。
+- 新增 `22_deepseek_llm_setup.md`：记录 PowerShell 环境变量设置、模型选择和推荐汇报表述。
+- 运行 `python -m py_compile llm_client.py llm_agentic_enhancer.py 16_clinical_decision_board.py 18_streamlit_app.py 18_streamlit_smoke_test.py`，通过。
+- 运行 `python 18_streamlit_smoke_test.py`，通过；输出 `smoke_ok`、Board 行数 6、任务数 6、PubMed 实体 14、PDF 实体 9。
+- 在无 API key 状态下重新生成 `16_patientA_clinical_decision_board.md/json`、`18_streamlit_patientA_result.json` 和 `18_streamlit_demo_result.json`，确认 `llm_active=False` 且默认模型记录为 `deepseek-v4-flash`。
+- 测试 `llm_client.parse_json_object()`，确认可解析普通 JSON、带 ```json 代码块和前后缀文本中的 JSON 对象。
+- 重启 Streamlit 时再次遇到宽泛进程匹配问题：停止命令匹配到当前 PowerShell 命令本身，导致启动流程中断。后续改为只启动并检查端口/进程，确认 `D:\Anaconda3\python.exe -m streamlit run 18_streamlit_app.py --server.port 8502 --server.headless true` 正常监听 8502。
+- Streamlit 本地服务健康检查 `http://localhost:8502/_stcore/health` 返回 `ok`。
+
+## 2026-06-04 Stage 23
+- 用户希望 DeepSeek 配置写入 `.env`，避免每次手动设置 PowerShell 环境变量，并要求模型固定为 `deepseek-v4-pro`。
+- 修改 `llm_client.py`：新增 `load_dotenv_file()`，自动读取项目根目录 `.env`，支持注释、`export KEY=VALUE`、单双引号，并默认不覆盖已有系统环境变量。
+- 修改 `llm_client.py`：默认模型从 `deepseek-v4-flash` 改为 `deepseek-v4-pro`。
+- 修改 `18_streamlit_app.py`：`llm_env_requested()` 和 `llm_cache_signature()` 在判断 LLM 是否启用前读取 `.env`；默认模型同步为 `deepseek-v4-pro`。
+- 修改 `18_streamlit_app.py` 侧边栏文案：改为提示在 `.env` 填写 `DEEPSEEK_API_KEY`，不再要求手动设置 PowerShell 环境变量。
+- 新增 `.env`：包含空 `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL=https://api.deepseek.com`、`DEEPSEEK_MODEL=deepseek-v4-pro`、`LLM_ENABLED=1` 等配置。
+- 新增 `.env.example`：提供可复制的配置模板，但不包含真实 key。
+- 新增 `.gitignore`：忽略 `.env`、`__pycache__/`、Python 缓存和 Streamlit 运行日志。
+- 更新 `22_deepseek_llm_setup.md`：推荐 `.env` 配置方案，并固定说明 `deepseek-v4-pro`。
+- 运行 `python -m py_compile llm_client.py llm_agentic_enhancer.py 16_clinical_decision_board.py 18_streamlit_app.py 18_streamlit_smoke_test.py`，通过。
+- 运行 `python 18_streamlit_smoke_test.py`，通过；smoke test 内部设置 `LLM_ENABLED=0`，不会触发真实 DeepSeek 调用。
+- 在 `LLM_ENABLED=0` 下重新生成 `16_patientA_clinical_decision_board.md/json`、`18_streamlit_patientA_result.json`、`18_streamlit_demo_result.json`；确认无 API key 时 `llm_active=False`，模型状态为 `deepseek-v4-pro`。
+- 使用更精确的进程匹配重启 Streamlit，仅停止 Python 的 `-m streamlit run 18_streamlit_app.py` 进程；新进程正常监听 8502。
+- Streamlit 本地服务健康检查 `http://localhost:8502/_stcore/health` 返回 `ok`。
+- 运行 `load_llm_config()` 核对 `.env` 读取结果：provider 为 `deepseek`，base URL 为 `https://api.deepseek.com`，model 为 `deepseek-v4-pro`，当前 `has_api_key=False`。
+
+## 2026-06-04 Stage 24
+- 用户反馈 UI 仍需修改：整体都是卡片式布局，并且有很多黑色框框的代码块。
+- 排查 `18_streamlit_app.py`：没有 `st.code`，黑色代码块观感主要来自反引号内联代码样式和可能的 `code/pre` 默认样式；卡片观感来自 `story-card/final-card/issue-card/io-box/source-panel` 等大量圆角白色模块。
+- 修改 `18_streamlit_app.py` CSS：全局覆盖 `code/pre/kbd/samp/stCodeBlock`，去掉深色背景、边框、阴影和等宽字体。
+- 修改 `18_streamlit_app.py` CSS：将标题区、输入输出说明、stage、flow、story-card、issue-card、source-panel、final-card 统一改成分隔线/左侧色条/透明背景，不再是密集白色圆角卡片。
+- 修改 `18_streamlit_app.py`：移除页面可见文案中的反引号，包括 `.env`、`DEEPSEEK_API_KEY`、`deepseek-v4-pro`、`18_streamlit_app.py` 等配置说明，避免 Streamlit 渲染为代码样式。
+- 修改 `render_case_to_query_story()`：病例事实从卡片网格改为 `fact-matrix` 行式事实矩阵；Query 从卡片网格改为 `query-timeline` 时间线。
+- 修改 `render_evidence_story()`：PubMed/PDF/Critic 三块从卡片改为横向 `evidence-summary` 摘要带。
+- 修改 `render_fusion_cards()`：每个临床问题从两列卡片改为 `fusion-matrix`，每行显示问题、PubMed、说明书/指南、Critic。
+- 静态检查 `Select-String -Pattern 'st.code|```|`|卡片'` 未发现可见代码块和“卡片”文案残留。
+- 运行 `python -m py_compile 18_streamlit_app.py 18_streamlit_smoke_test.py`，通过。
+- 运行 `python 18_streamlit_smoke_test.py`，通过；输出 `smoke_ok`、Board 行数 6、任务数 6、PubMed 实体 14、PDF 实体 9。
+- 检查 8502 端口无占用后启动新版 Streamlit，进程 `D:\Anaconda3\python.exe -m streamlit run 18_streamlit_app.py` 正常监听 8502。
+- Streamlit 本地服务健康检查 `http://localhost:8502/_stcore/health` 返回 `ok`。
+
+## 2026-06-05 Stage 25：嵌入式流程动画 + 展示层重做
+- 用户反馈 18 满屏 `<>`、像 AI、不够生动；要求用动画展示 agentic graph RAG 每一步（病例拆解 → 多源融合 → 输出，结合图谱变化）。
+- 经 brainstorming 定方案：嵌入式网页动画 + 自动播放可暂停；新建 19 展示层，后端 agent/图谱/数据/LLM 全部复用不碰。
+- 诊断 18 的 `<>`：手拼 HTML 带前导缩进被 Streamlit Markdown 当成缩进代码块，标签当字面文本显示；"像 AI" = `css()` 一个函数 580 行 + 新旧两套渲染函数并存。
+- 新增 `flow_animation.py`（payload builder + HTML 注入）、`flow_animation_template.html`（暗色仪表盘 + SVG 放射图谱六幕引擎）、`19_streamlit_app.py`（原生组件壳）、`19_streamlit_smoke_test.py`。
+- 首次截图全空：定位为 `str.replace` 全局替换误伤引擎里的 `__FLOW_PAYLOAD__` 哨兵字面量；改哨兵后六幕正常。
+- 确认解释器须用 `D:\Anaconda3\python.exe`（PATH 的 `python` 是 3.10 无 streamlit）。
+- 验证：py_compile 通过；19 smoke test 通过（tasks=6 / board=6 / raw 47/48）；headless 截 scene1/4/6 视觉正常；8503 `/_stcore/health` 返回 ok。
+- 已镜像 `AGENTS.md`，并把解释器坑 + 19 app 补进 `CLAUDE.md` / `AGENTS.md`。

@@ -1,0 +1,255 @@
+{
+  "case_file": "患者A_透析前诊疗资料与处方总结.md",
+  "pubmed": {
+    "entity_count": 20,
+    "task_count": 6,
+    "graph_edge_count": 140,
+    "context_count": 28,
+    "task_edge_counts": {
+      "risk_prognosis": 12,
+      "dialysis_prescription": 12,
+      "anemia": 6,
+      "electrolyte_ckd_mbd": 5,
+      "vascular_access": 12,
+      "anticoagulation_medication": 0
+    },
+    "entities": [
+      {
+        "entity_key": "calcium",
+        "entity_name": "calcium",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "钙"
+      },
+      {
+        "entity_key": "hemoglobin",
+        "entity_name": "hemoglobin",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "hgb"
+      },
+      {
+        "entity_key": "phosphate",
+        "entity_name": "phosphate",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "磷"
+      },
+      {
+        "entity_key": "potassium",
+        "entity_name": "potassium",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "血钾"
+      },
+      {
+        "entity_key": "anemia",
+        "entity_name": "anemia",
+        "entity_type": "Disease",
+        "matched_text": "贫血"
+      },
+      {
+        "entity_key": "chronic kidney disease",
+        "entity_name": "chronic kidney disease",
+        "entity_type": "Disease",
+        "matched_text": "慢性肾脏病"
+      },
+      {
+        "entity_key": "diabetes",
+        "entity_name": "diabetes",
+        "entity_type": "Disease",
+        "matched_text": "糖尿病"
+      },
+      {
+        "entity_key": "end-stage renal disease",
+        "entity_name": "end-stage renal disease",
+        "entity_type": "Disease",
+        "matched_text": "尿毒症期"
+      },
+      {
+        "entity_key": "hypertension",
+        "entity_name": "hypertension",
+        "entity_type": "Disease",
+        "matched_text": "肾性高血压"
+      },
+      {
+        "entity_key": "renal anemia",
+        "entity_name": "renal anemia",
+        "entity_type": "Disease",
+        "matched_text": "慢性肾脏病贫血"
+      },
+      {
+        "entity_key": "type 2 diabetes mellitus",
+        "entity_name": "type 2 diabetes mellitus",
+        "entity_type": "Disease",
+        "matched_text": "2型糖尿病"
+      },
+      {
+        "entity_key": "heparin",
+        "entity_name": "Heparin",
+        "entity_type": "Drug_Chemical",
+        "matched_text": "肝素"
+      },
+      {
+        "entity_key": "erythropoietin",
+        "entity_name": "erythropoietin",
+        "entity_type": "Drug_Chemical",
+        "matched_text": "促红素"
+      },
+      {
+        "entity_key": "arteriovenous fistula",
+        "entity_name": "arteriovenous fistula",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "左前臂动静脉内瘘"
+      },
+      {
+        "entity_key": "dialysis",
+        "entity_name": "dialysis",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "透析"
+      },
+      {
+        "entity_key": "fluid restriction",
+        "entity_name": "fluid restriction",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "容量负荷"
+      },
+      {
+        "entity_key": "hemodialysis",
+        "entity_name": "hemodialysis",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "血液透析"
+      },
+      {
+        "entity_key": "maintenance hemodialysis",
+        "entity_name": "maintenance hemodialysis",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "维持性血液透析"
+      },
+      {
+        "entity_key": "vascular access",
+        "entity_name": "vascular access",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "血管通路"
+      },
+      {
+        "entity_key": "dialysate",
+        "entity_name": "dialysate",
+        "entity_type": "RiskFactor_Exposure",
+        "matched_text": "透析液"
+      }
+    ]
+  },
+  "pdf": {
+    "entity_count": 17,
+    "task_counts": {
+      "risk_prognosis": 8,
+      "dialysis_prescription": 8,
+      "anemia": 8,
+      "electrolyte_ckd_mbd": 8,
+      "vascular_access": 8,
+      "anticoagulation_medication": 8
+    },
+    "entities": [
+      {
+        "entity_key": "血清磷",
+        "entity_name": "血清磷",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "Pi"
+      },
+      {
+        "entity_key": "血清钙",
+        "entity_name": "血清钙",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "血钙"
+      },
+      {
+        "entity_key": "血红蛋白",
+        "entity_name": "血红蛋白",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "血红蛋白"
+      },
+      {
+        "entity_key": "慢性肾脏病",
+        "entity_name": "慢性肾脏病",
+        "entity_type": "Disease",
+        "matched_text": "慢性肾功能不全"
+      },
+      {
+        "entity_key": "糖尿病",
+        "entity_name": "糖尿病",
+        "entity_type": "Disease",
+        "matched_text": "2型糖尿病"
+      },
+      {
+        "entity_key": "肾性贫血",
+        "entity_name": "肾性贫血",
+        "entity_type": "Disease",
+        "matched_text": "慢性肾脏病贫血"
+      },
+      {
+        "entity_key": "血管通路狭窄",
+        "entity_name": "血管通路狭窄",
+        "entity_type": "Disease",
+        "matched_text": "血管通路"
+      },
+      {
+        "entity_key": "贫血",
+        "entity_name": "贫血",
+        "entity_type": "Disease",
+        "matched_text": "贫血"
+      },
+      {
+        "entity_key": "高血压",
+        "entity_name": "高血压",
+        "entity_type": "Disease",
+        "matched_text": "肾性高血压"
+      },
+      {
+        "entity_key": "促红细胞生成素",
+        "entity_name": "促红细胞生成素",
+        "entity_type": "Drug_Chemical",
+        "matched_text": "人促红素"
+      },
+      {
+        "entity_key": "肝素",
+        "entity_name": "肝素",
+        "entity_type": "Drug_Chemical",
+        "matched_text": "低分子量肝素钠"
+      },
+      {
+        "entity_key": "出血",
+        "entity_name": "出血",
+        "entity_type": "Outcome",
+        "matched_text": "出血"
+      },
+      {
+        "entity_key": "动静脉内瘘",
+        "entity_name": "动静脉内瘘",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "左前臂动静脉内瘘"
+      },
+      {
+        "entity_key": "维持性血液透析",
+        "entity_name": "维持性血液透析",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "维持性血液透析"
+      },
+      {
+        "entity_key": "血液透析",
+        "entity_name": "血液透析",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "血液透析"
+      },
+      {
+        "entity_key": "容量负荷",
+        "entity_name": "容量负荷",
+        "entity_type": "RiskFactor_Exposure",
+        "matched_text": "容量负荷"
+      },
+      {
+        "entity_key": "左卡尼汀",
+        "entity_name": "左卡尼汀",
+        "entity_type": "Unknown",
+        "matched_text": "左卡尼汀注射液"
+      }
+    ]
+  },
+  "report_file": "15_eval_outputs\\patientA\\patientA_report.md"
+}

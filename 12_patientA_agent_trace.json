@@ -1,0 +1,439 @@
+[
+  {
+    "agent": "PatientStructuringAgent",
+    "action": "Extract patient demographics, diagnoses, labs, dialysis prescription, medications.",
+    "output": {
+      "diagnosis_count": 6,
+      "medication_count": 5,
+      "labs": {
+        "date": "2026-02-06",
+        "WBC": "6.08",
+        "HGB": "100",
+        "PLT": "259",
+        "K": "4.30",
+        "Ca": "2.27",
+        "Pi": "1.81"
+      },
+      "dialysis_status": {
+        "date": "2026-02-11",
+        "pre_bp": "153/85",
+        "pulse": "74",
+        "pre_weight": "59.5",
+        "post_weight": "58.4",
+        "post_bp": "123/87",
+        "ultrafiltration": "1200",
+        "dry_weight": "58.5"
+      }
+    }
+  },
+  {
+    "agent": "EntityLinkingAgent",
+    "action": "Map patient text to curated PubMed graph entities.",
+    "output": {
+      "entity_count": 20,
+      "entities": [
+        {
+          "entity_key": "calcium",
+          "entity_name": "calcium",
+          "entity_type": "Biomarker_LabIndicator",
+          "matched_text": "钙"
+        },
+        {
+          "entity_key": "hemoglobin",
+          "entity_name": "hemoglobin",
+          "entity_type": "Biomarker_LabIndicator",
+          "matched_text": "hgb"
+        },
+        {
+          "entity_key": "phosphate",
+          "entity_name": "phosphate",
+          "entity_type": "Biomarker_LabIndicator",
+          "matched_text": "磷"
+        },
+        {
+          "entity_key": "potassium",
+          "entity_name": "potassium",
+          "entity_type": "Biomarker_LabIndicator",
+          "matched_text": "血钾"
+        },
+        {
+          "entity_key": "anemia",
+          "entity_name": "anemia",
+          "entity_type": "Disease",
+          "matched_text": "贫血"
+        },
+        {
+          "entity_key": "chronic kidney disease",
+          "entity_name": "chronic kidney disease",
+          "entity_type": "Disease",
+          "matched_text": "慢性肾脏病"
+        },
+        {
+          "entity_key": "diabetes",
+          "entity_name": "diabetes",
+          "entity_type": "Disease",
+          "matched_text": "糖尿病"
+        },
+        {
+          "entity_key": "end-stage renal disease",
+          "entity_name": "end-stage renal disease",
+          "entity_type": "Disease",
+          "matched_text": "尿毒症期"
+        },
+        {
+          "entity_key": "hypertension",
+          "entity_name": "hypertension",
+          "entity_type": "Disease",
+          "matched_text": "肾性高血压"
+        },
+        {
+          "entity_key": "renal anemia",
+          "entity_name": "renal anemia",
+          "entity_type": "Disease",
+          "matched_text": "慢性肾脏病贫血"
+        },
+        {
+          "entity_key": "type 2 diabetes mellitus",
+          "entity_name": "type 2 diabetes mellitus",
+          "entity_type": "Disease",
+          "matched_text": "2型糖尿病"
+        },
+        {
+          "entity_key": "heparin",
+          "entity_name": "Heparin",
+          "entity_type": "Drug_Chemical",
+          "matched_text": "肝素"
+        },
+        {
+          "entity_key": "erythropoietin",
+          "entity_name": "erythropoietin",
+          "entity_type": "Drug_Chemical",
+          "matched_text": "促红素"
+        },
+        {
+          "entity_key": "arteriovenous fistula",
+          "entity_name": "arteriovenous fistula",
+          "entity_type": "Procedure_Treatment",
+          "matched_text": "左前臂动静脉内瘘"
+        },
+        {
+          "entity_key": "dialysis",
+          "entity_name": "dialysis",
+          "entity_type": "Procedure_Treatment",
+          "matched_text": "透析"
+        },
+        {
+          "entity_key": "fluid restriction",
+          "entity_name": "fluid restriction",
+          "entity_type": "Procedure_Treatment",
+          "matched_text": "容量负荷"
+        },
+        {
+          "entity_key": "hemodialysis",
+          "entity_name": "hemodialysis",
+          "entity_type": "Procedure_Treatment",
+          "matched_text": "血液透析"
+        },
+        {
+          "entity_key": "maintenance hemodialysis",
+          "entity_name": "maintenance hemodialysis",
+          "entity_type": "Procedure_Treatment",
+          "matched_text": "维持性血液透析"
+        },
+        {
+          "entity_key": "vascular access",
+          "entity_name": "vascular access",
+          "entity_type": "Procedure_Treatment",
+          "matched_text": "血管通路"
+        },
+        {
+          "entity_key": "dialysate",
+          "entity_name": "dialysate",
+          "entity_type": "RiskFactor_Exposure",
+          "matched_text": "透析液"
+        }
+      ]
+    }
+  },
+  {
+    "agent": "QueryPlanningAgent",
+    "action": "Create focused retrieval tasks.",
+    "output": {
+      "task_count": 6,
+      "tasks": [
+        {
+          "task_id": "risk_prognosis",
+          "title": "总体风险和预后",
+          "focus_entities": [
+            "end-stage renal disease",
+            "chronic kidney disease",
+            "hypertension",
+            "type 2 diabetes mellitus",
+            "diabetes"
+          ],
+          "predicates": [
+            "INCREASES_RISK_OF",
+            "PREDICTS",
+            "ASSOCIATED_WITH",
+            "CAUSES"
+          ],
+          "question": "该患者的 ESRD/CKD、糖尿病和高血压相关风险有哪些文献证据？",
+          "available_focus_entities": [
+            "end-stage renal disease",
+            "chronic kidney disease",
+            "hypertension",
+            "type 2 diabetes mellitus",
+            "diabetes"
+          ]
+        },
+        {
+          "task_id": "dialysis_prescription",
+          "title": "透析处方和容量/血压",
+          "focus_entities": [
+            "hemodialysis",
+            "maintenance hemodialysis",
+            "dialysis",
+            "dialysate",
+            "fluid restriction",
+            "hypertension"
+          ],
+          "predicates": [
+            "REQUIRES",
+            "ASSOCIATED_WITH",
+            "INCREASES_RISK_OF",
+            "REGULATES",
+            "COMPARED_WITH"
+          ],
+          "question": "本次透析处方、容量负荷和透前血压需要关注哪些证据路径？",
+          "available_focus_entities": [
+            "hemodialysis",
+            "maintenance hemodialysis",
+            "dialysis",
+            "dialysate",
+            "fluid restriction",
+            "hypertension"
+          ]
+        },
+        {
+          "task_id": "anemia",
+          "title": "贫血和促红素",
+          "focus_entities": [
+            "renal anemia",
+            "anemia",
+            "hemoglobin",
+            "erythropoietin",
+            "ESA",
+            "EPO"
+          ],
+          "predicates": [
+            "ASSOCIATED_WITH",
+            "BIOMARKER_OF",
+            "TREATS",
+            "REDUCES",
+            "PREDICTS"
+          ],
+          "question": "HGB 100 g/L 和促红素治疗相关的证据与缺失信息是什么？",
+          "available_focus_entities": [
+            "renal anemia",
+            "anemia",
+            "hemoglobin",
+            "erythropoietin"
+          ]
+        },
+        {
+          "task_id": "electrolyte_ckd_mbd",
+          "title": "钾钙磷和透析液",
+          "focus_entities": [
+            "potassium",
+            "calcium",
+            "phosphate",
+            "phosphorus",
+            "dialysate",
+            "hyperphosphatemia"
+          ],
+          "predicates": [
+            "ASSOCIATED_WITH",
+            "INCREASES_RISK_OF",
+            "PREDICTS",
+            "BIOMARKER_OF",
+            "COMPARED_WITH"
+          ],
+          "question": "K/Ca/Pi 和透析液配置相关的风险或证据是什么？",
+          "available_focus_entities": [
+            "potassium",
+            "calcium",
+            "phosphate",
+            "dialysate"
+          ]
+        },
+        {
+          "task_id": "vascular_access",
+          "title": "血管通路和内瘘",
+          "focus_entities": [
+            "arteriovenous fistula",
+            "vascular access",
+            "hemodialysis",
+            "dialysis"
+          ],
+          "predicates": [
+            "ASSOCIATED_WITH",
+            "REQUIRES",
+            "INCREASES_RISK_OF",
+            "COMPLICATES"
+          ],
+          "question": "左前臂动静脉内瘘和血管通路需要关注哪些并发症证据？",
+          "available_focus_entities": [
+            "arteriovenous fistula",
+            "vascular access",
+            "hemodialysis",
+            "dialysis"
+          ]
+        },
+        {
+          "task_id": "anticoagulation_medication",
+          "title": "抗凝和用药",
+          "focus_entities": [
+            "Heparin",
+            "hemodialysis",
+            "dialysis",
+            "vascular access"
+          ],
+          "predicates": [
+            "ASSOCIATED_WITH",
+            "TREATS",
+            "REDUCES",
+            "INCREASES_RISK_OF",
+            "COMPARED_WITH"
+          ],
+          "question": "低分子量肝素钠抗凝在 PubMed 图谱中有哪些可用证据，哪些必须依赖说明书/本地规范？",
+          "available_focus_entities": [
+            "hemodialysis",
+            "dialysis",
+            "vascular access"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "agent": "EvidenceRetrievalAgent",
+    "action": "Retrieve graph edges and safe context-only evidence.",
+    "output": {
+      "graph_edge_count": 140,
+      "context_count": 28,
+      "task_edge_counts": {
+        "risk_prognosis": 12,
+        "dialysis_prescription": 12,
+        "anemia": 6,
+        "electrolyte_ckd_mbd": 5,
+        "vascular_access": 12,
+        "anticoagulation_medication": 0
+      }
+    }
+  },
+  {
+    "agent": "EvidenceCriticAgent",
+    "action": "Evaluate evidence strength, semantic risk, and missing information.",
+    "output": {
+      "task_reviews": [
+        {
+          "task_id": "risk_prognosis",
+          "title": "总体风险和预后",
+          "edge_count": 12,
+          "core_count": 12,
+          "supporting_count": 0,
+          "predicate_counts": {
+            "INCREASES_RISK_OF": 12
+          },
+          "evidence_strength": "moderate_pubmed_graph",
+          "warnings": []
+        },
+        {
+          "task_id": "dialysis_prescription",
+          "title": "透析处方和容量/血压",
+          "edge_count": 12,
+          "core_count": 12,
+          "supporting_count": 0,
+          "predicate_counts": {
+            "REQUIRES": 11,
+            "INCREASES_RISK_OF": 1
+          },
+          "evidence_strength": "moderate_pubmed_graph",
+          "warnings": [
+            "剂量/处方适宜性需要说明书、指南或本地透析规范；PubMed 图谱不能单独判断。"
+          ]
+        },
+        {
+          "task_id": "anemia",
+          "title": "贫血和促红素",
+          "edge_count": 6,
+          "core_count": 6,
+          "supporting_count": 0,
+          "predicate_counts": {
+            "ASSOCIATED_WITH": 6
+          },
+          "evidence_strength": "moderate_pubmed_graph",
+          "warnings": [
+            "ASSOCIATED_WITH 只能表述为相关，不能表述为因果。"
+          ]
+        },
+        {
+          "task_id": "electrolyte_ckd_mbd",
+          "title": "钾钙磷和透析液",
+          "edge_count": 5,
+          "core_count": 5,
+          "supporting_count": 0,
+          "predicate_counts": {
+            "ASSOCIATED_WITH": 5
+          },
+          "evidence_strength": "moderate_pubmed_graph",
+          "warnings": [
+            "ASSOCIATED_WITH 只能表述为相关，不能表述为因果。"
+          ]
+        },
+        {
+          "task_id": "vascular_access",
+          "title": "血管通路和内瘘",
+          "edge_count": 12,
+          "core_count": 12,
+          "supporting_count": 0,
+          "predicate_counts": {
+            "REQUIRES": 12
+          },
+          "evidence_strength": "moderate_pubmed_graph",
+          "warnings": []
+        },
+        {
+          "task_id": "anticoagulation_medication",
+          "title": "抗凝和用药",
+          "edge_count": 0,
+          "core_count": 0,
+          "supporting_count": 0,
+          "predicate_counts": {},
+          "evidence_strength": "insufficient",
+          "warnings": [
+            "剂量/处方适宜性需要说明书、指南或本地透析规范；PubMed 图谱不能单独判断。",
+            "当前 curated PubMed 图谱未召回低分子量肝素钠透析抗凝剂量的直接证据；已过滤肝素涂层导管等间接证据。"
+          ]
+        }
+      ],
+      "missing_info": [
+        "药物过敏史仍为不详，透析抗凝和其他用药前需补充。",
+        "透析间期体重增长、近几次透前/透后血压趋势和低血压症状。",
+        "铁代谢指标：铁蛋白、转铁蛋白饱和度、近期 ESA 调整记录。",
+        "PTH、25-OH 维生素D、钙磷乘积和磷结合剂/活性维D使用情况。",
+        "内瘘近期震颤/杂音、穿刺困难、渗血、感染、狭窄或血流量记录。",
+        "抗凝相关：透析器凝血、穿刺点压迫时间、出血史、血小板趋势。",
+        "糖尿病控制：空腹/餐后血糖、HbA1c、低血糖事件和降糖药清单。"
+      ]
+    }
+  },
+  {
+    "agent": "ReportAgent",
+    "action": "Render final patient-facing evidence-grounded support report.",
+    "output": {
+      "report_file": "12_patientA_agentic_graph_rag_report.md",
+      "trace_file": "12_patientA_agent_trace.json"
+    }
+  }
+]

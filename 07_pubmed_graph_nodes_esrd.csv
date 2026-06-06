@@ -1,0 +1,257 @@
+﻿node_id,entity_key,entity_name,entity_type,degree,weighted_degree,core_edge_count,supporting_edge_count
+E00001,90-day mortality,90-day mortality,Outcome,4,2.467,1,3
+E00002,ace inhibitors,ACE inhibitors,Drug_Chemical,4,2.275,0,4
+E00003,acei,ACEI,Drug_Chemical,14,8.167,1,13
+E00004,ackd,ACKD,Disease,3,1.687,0,3
+E00005,acquired cystic kidney disease,acquired cystic kidney disease,Disease,2,1.158,0,2
+E00006,acr,ACR,Biomarker_LabIndicator,6,3.688,2,4
+E00007,acute kidney injury,acute kidney injury,Disease,104,70.166,59,45
+E00008,acute renal failure,acute renal failure,Disease,6,3.645,2,4
+E00009,adverse events,adverse events,Outcome,24,13.950,1,23
+E00010,aerobic exercise,aerobic exercise,Procedure_Treatment,2,1.158,0,2
+E00011,af,AF,Disease,58,36.386,20,38
+E00012,air pollution,air pollution,RiskFactor_Exposure,8,4.597,0,8
+E00013,albumin,albumin,Drug_Chemical,111,71.928,47,64
+E00014,albuminuria,albuminuria,Biomarker_LabIndicator,58,36.287,21,37
+E00015,all-cause mortality,all-cause mortality,Outcome,153,103.869,81,72
+E00016,ambient particulate matter,ambient particulate matter,RiskFactor_Exposure,2,1.158,0,2
+E00017,anaemia,anaemia,Disease,4,2.414,1,3
+E00018,anemia,anemia,Disease,68,42.270,22,46
+E00019,angiotensin receptor blockers,angiotensin receptor blockers,Drug_Chemical,9,5.366,1,8
+E00020,angiotensin-converting enzyme inhibitors,angiotensin-converting enzyme inhibitors,Drug_Chemical,7,4.320,1,6
+E00021,anticoagulants,anticoagulants,Drug_Chemical,10,6.051,2,8
+E00022,apd,APD,Procedure_Treatment,8,4.917,2,6
+E00023,apixaban,apixaban,Drug_Chemical,42,25.677,11,31
+E00024,apoptosis,apoptosis,Biological_Process,3,1.824,1,2
+E00025,arbs,ARBs,Drug_Chemical,20,12.031,3,17
+E00026,arteriovenous fistula,arteriovenous fistula,Procedure_Treatment,16,9.444,2,14
+E00027,arteriovenous graft,arteriovenous graft,Procedure_Treatment,4,2.188,0,4
+E00028,aspirin,aspirin,Drug_Chemical,7,4.111,0,7
+E00029,atrial fibrillation,atrial fibrillation,Disease,36,22.839,15,21
+E00030,automated peritoneal dialysis,automated peritoneal dialysis,Procedure_Treatment,1,0.579,0,1
+E00031,autophagy,autophagy,Biological_Process,3,1.750,0,3
+E00032,avf,AVF,Procedure_Treatment,61,38.433,20,41
+E00033,avg,AVG,Procedure_Treatment,8,4.859,2,6
+E00034,beta blockers,beta blockers,Drug_Chemical,5,3.031,1,4
+E00035,beta-blockers,beta-blockers,Drug_Chemical,10,6.050,2,8
+E00036,beta-hydroxybutyrate,beta-hydroxybutyrate,Drug_Chemical,8,4.810,2,6
+E00037,bicarbonate,bicarbonate,Drug_Chemical,5,3.042,1,4
+E00038,bleeding risk,bleeding risk,RiskFactor_Exposure,11,6.584,2,9
+E00039,blood pressure,blood pressure,Biomarker_LabIndicator,36,23.315,20,16
+E00040,bmi,BMI,Biomarker_LabIndicator,70,44.161,28,42
+E00041,body mass index,body mass index,Biomarker_LabIndicator,29,17.261,5,24
+E00042,bun,BUN,Biomarker_LabIndicator,13,8.259,6,7
+E00043,c-reactive protein,C-reactive protein,Biomarker_LabIndicator,24,14.375,4,20
+E00044,calcitriol,calcitriol,Drug_Chemical,3,1.705,0,3
+E00045,calcium,calcium,Drug_Chemical,54,32.873,13,41
+E00046,calcium channel blockers,calcium channel blockers,Drug_Chemical,12,7.023,0,12
+E00047,capd,CAPD,Procedure_Treatment,8,4.606,1,7
+E00048,cardiac function,cardiac function,Biological_Process,17,9.862,0,17
+E00049,cardiac remodeling,cardiac remodeling,Biological_Process,3,1.849,1,2
+E00050,cardiac remodelling,cardiac remodelling,Biological_Process,2,1.187,0,2
+E00051,cardiac surgery,cardiac surgery,Procedure_Treatment,18,10.932,5,13
+E00052,cardiovascular disease,cardiovascular disease,Disease,52,32.322,12,40
+E00053,cardiovascular events,cardiovascular events,Outcome,58,36.697,21,37
+E00054,cardiovascular mortality,cardiovascular mortality,Outcome,36,21.920,7,29
+E00055,cell death,cell death,Biological_Process,4,2.802,3,1
+E00056,central venous catheter,central venous catheter,Procedure_Treatment,9,5.042,0,9
+E00057,chronic kidney disease,chronic kidney disease,Disease,296,206.288,165,131
+E00058,chronic kidney failure,chronic kidney failure,Disease,7,4.120,1,6
+E00059,chronic renal failure,chronic renal failure,Disease,12,7.273,3,9
+E00060,cinacalcet,cinacalcet,Drug_Chemical,9,5.212,0,9
+E00061,clonal expansion,clonal expansion,Biological_Process,1,0.547,0,1
+E00062,clopidogrel,clopidogrel,Drug_Chemical,2,1.117,0,2
+E00063,complications,complications,Outcome,125,85.094,61,64
+E00064,congestive heart failure,congestive heart failure,Disease,12,7.604,6,6
+E00065,continuous ambulatory peritoneal dialysis,continuous ambulatory peritoneal dialysis,Procedure_Treatment,6,3.653,2,4
+E00066,continuous renal replacement therapy,continuous renal replacement therapy,Procedure_Treatment,15,9.306,5,10
+E00067,copper,copper,Drug_Chemical,2,1.187,0,2
+E00068,coronary artery disease,coronary artery disease,Disease,23,13.686,4,19
+E00069,creatinine,creatinine,Drug_Chemical,106,70.179,54,52
+E00070,crp,CRP,Biomarker_LabIndicator,42,25.750,9,33
+E00071,cvc,CVC,Procedure_Treatment,18,11.155,6,12
+E00072,cvd,CVD,Disease,43,27.030,12,31
+E00073,cystatin c,cystatin C,Drug_Chemical,17,10.203,2,15
+E00074,dapagliflozin,dapagliflozin,Drug_Chemical,29,18.424,11,18
+E00075,death,death,Outcome,148,99.457,75,73
+E00076,depression,depression,Disease,40,25.106,14,26
+E00077,diabetes,diabetes,Disease,118,78.364,60,58
+E00078,diabetic kidney disease,diabetic kidney disease,Disease,57,35.687,18,39
+E00079,diabetic nephropathy,Diabetic nephropathy,Disease,18,11.029,6,12
+E00080,dialysate,dialysate,RiskFactor_Exposure,19,11.113,1,18
+E00081,dialysis,dialysis,Procedure_Treatment,255,174.921,133,122
+E00082,dialysis access,dialysis access,Procedure_Treatment,10,5.783,1,9
+E00083,diastolic blood pressure,diastolic blood pressure,Biomarker_LabIndicator,16,9.364,1,15
+E00084,dietary intervention,dietary intervention,Procedure_Treatment,2,1.158,0,2
+E00085,disease progression,disease progression,Biological_Process,13,7.607,1,12
+E00086,diuretics,diuretics,Drug_Chemical,8,4.671,1,7
+E00087,egfr,eGFR,Biomarker_LabIndicator,142,96.855,83,59
+E00088,empagliflozin,empagliflozin,Drug_Chemical,40,24.806,14,26
+E00089,end-stage kidney disease,end-stage kidney disease,Disease,123,83.192,66,57
+E00090,end-stage renal disease,end-stage renal disease,Disease,191,130.015,97,94
+E00091,energy metabolism,energy metabolism,Biological_Process,1,0.547,0,1
+E00092,epo,EPO,Drug_Chemical,13,7.709,2,11
+E00093,erythropoiesis-stimulating agents,erythropoiesis-stimulating agents,Drug_Chemical,3,2.075,2,1
+E00094,erythropoietin,erythropoietin,Drug_Chemical,23,13.307,2,21
+E00095,esa,ESA,Drug_Chemical,15,9.078,3,12
+E00096,esas,ESAs,Drug_Chemical,4,2.419,1,3
+E00097,etelcalcetide,etelcalcetide,Drug_Chemical,1,0.579,0,1
+E00098,exercise,exercise,Procedure_Treatment,38,23.752,13,25
+E00099,female sex,female sex,RiskFactor_Exposure,36,21.772,8,28
+E00100,ferritin,ferritin,Biomarker_LabIndicator,17,10.223,3,14
+E00101,fibrosis,fibrosis,Biological_Process,33,20.801,14,19
+E00102,fluid restriction,fluid restriction,Procedure_Treatment,2,1.252,1,1
+E00103,focal segmental glomerulosclerosis,focal segmental glomerulosclerosis,Disease,2,1.112,0,2
+E00104,frailty,frailty,Disease,48,29.624,13,35
+E00105,fsgs,FSGS,Disease,4,2.307,0,4
+E00106,furosemide,furosemide,Drug_Chemical,3,1.813,1,2
+E00107,gastrointestinal bleeding,gastrointestinal bleeding,Outcome,8,4.753,1,7
+E00108,gfr,GFR,Biomarker_LabIndicator,29,18.264,10,19
+E00109,glomerulonephritis,glomerulonephritis,Disease,7,4.030,0,7
+E00110,graft failure,graft failure,Outcome,12,7.127,1,11
+E00111,hb,Hb,Biomarker_LabIndicator,23,13.779,3,20
+E00112,health-related quality of life,health-related quality of life,Outcome,9,5.687,4,5
+E00113,heart failure,heart failure,Disease,129,86.176,70,59
+E00114,hematocrit,hematocrit,Biomarker_LabIndicator,10,5.873,1,9
+E00115,hemodialysis,hemodialysis,Procedure_Treatment,235,160.713,129,106
+E00116,hemoglobin,hemoglobin,Biomarker_LabIndicator,56,34.533,14,42
+E00117,heparin,Heparin,Drug_Chemical,3,1.737,0,3
+E00118,home dialysis,home dialysis,Procedure_Treatment,6,3.371,0,6
+E00119,home haemodialysis,home haemodialysis,Procedure_Treatment,2,1.279,1,1
+E00120,home hemodialysis,home hemodialysis,Procedure_Treatment,7,4.375,3,4
+E00121,hormonal dysregulation,hormonal dysregulation,Biological_Process,3,1.664,0,3
+E00122,hospitalization,hospitalization,Outcome,80,50.835,27,53
+E00123,hyperkalaemia,hyperkalaemia,Disease,6,3.649,1,5
+E00124,hyperkalemia,hyperkalemia,Disease,36,22.154,8,28
+E00125,hyperphosphataemia,hyperphosphataemia,Disease,1,0.579,0,1
+E00126,hyperphosphatemia,hyperphosphatemia,Disease,9,5.087,0,9
+E00127,hypertension,hypertension,Disease,101,64.948,46,55
+E00128,hypertensive nephropathy,Hypertensive nephropathy,Disease,1,0.547,0,1
+E00129,hypocalcemia,hypocalcemia,Disease,10,6.029,3,7
+E00130,hypotension,hypotension,RiskFactor_Exposure,31,18.801,7,24
+E00131,iga nephropathy,IgA nephropathy,Disease,5,3.117,2,3
+E00132,igan,IgAN,Disease,19,11.245,3,16
+E00133,ihd,iHD,Procedure_Treatment,12,6.890,0,12
+E00134,il-6,IL-6,Biomarker_LabIndicator,16,9.966,5,11
+E00135,immune function,immune function,Biological_Process,6,3.433,0,6
+E00136,immune response,immune response,Biological_Process,2,1.149,0,2
+E00137,in-center hemodialysis,in-center hemodialysis,Procedure_Treatment,6,3.791,3,3
+E00138,in-centre haemodialysis,in-centre haemodialysis,Procedure_Treatment,2,1.279,1,1
+E00139,in-hospital death,in-hospital death,Outcome,1,0.579,0,1
+E00140,infection,infection,RiskFactor_Exposure,74,48.915,36,38
+E00141,infective endocarditis,infective endocarditis,Disease,4,2.316,0,4
+E00142,inflammation,inflammation,Biological_Process,64,40.546,25,39
+E00143,intact parathyroid hormone,intact parathyroid hormone,Biomarker_LabIndicator,2,1.158,0,2
+E00144,interleukin-6,interleukin-6,Biomarker_LabIndicator,8,4.735,1,7
+E00145,intermittent haemodialysis,intermittent haemodialysis,Procedure_Treatment,1,0.556,0,1
+E00146,intracranial hemorrhage,intracranial hemorrhage,Outcome,9,5.200,1,8
+E00147,intravenous iron,Intravenous iron,Drug_Chemical,3,1.849,1,2
+E00148,ipth,iPTH,Biomarker_LabIndicator,8,4.792,0,8
+E00149,iron,iron,Drug_Chemical,51,30.944,10,41
+E00150,ketogenic diet,ketogenic diet,Drug_Chemical,2,1.117,0,2
+E00151,kidney failure,kidney failure,Disease,89,60.574,50,39
+E00152,kidney outcomes,kidney outcomes,Outcome,34,21.086,12,22
+E00153,kidney replacement therapy,kidney replacement therapy,Procedure_Treatment,33,21.787,16,17
+E00154,kidney transplant,kidney transplant,Procedure_Treatment,51,33.540,25,26
+E00155,kidney transplantation,kidney transplantation,Procedure_Treatment,71,48.241,39,32
+E00156,lanthanum carbonate,lanthanum carbonate,Drug_Chemical,2,1.158,0,2
+E00157,left atrial appendage occlusion,left atrial appendage occlusion,Procedure_Treatment,18,10.876,4,14
+E00158,left ventricular ejection fraction,left ventricular ejection fraction,Biomarker_LabIndicator,18,10.836,4,14
+E00159,left ventricular hypertrophy,left ventricular hypertrophy,Biological_Process,5,2.966,1,4
+E00160,loop diuretics,loop diuretics,Drug_Chemical,8,4.612,0,8
+E00161,low socioeconomic status,Low socioeconomic status,RiskFactor_Exposure,2,1.126,0,2
+E00162,lupus nephritis,lupus nephritis,Disease,7,3.940,0,7
+E00163,lvef,LVEF,Biomarker_LabIndicator,23,14.191,6,17
+E00164,mace,MACE,Outcome,58,36.176,15,43
+E00165,magnesium,magnesium,Drug_Chemical,18,10.455,1,17
+E00166,maintenance hemodialysis,maintenance hemodialysis,Procedure_Treatment,93,59.295,35,58
+E00167,major adverse cardiovascular events,major adverse cardiovascular events,Outcome,22,13.193,4,18
+E00168,major bleeding,major bleeding,Outcome,21,13.092,7,14
+E00169,male sex,male sex,RiskFactor_Exposure,33,19.900,7,26
+E00170,malnutrition,malnutrition,Disease,35,21.427,8,27
+E00171,microinflammation,microinflammation,Biological_Process,4,2.284,0,4
+E00172,mineral metabolism,mineral metabolism,Biological_Process,7,4.110,1,6
+E00173,mortality,mortality,Outcome,279,194.784,164,115
+E00174,myocardial infarction,myocardial infarction,Disease,26,16.571,8,18
+E00175,obesity,obesity,RiskFactor_Exposure,79,50.792,36,43
+E00176,older age,older age,RiskFactor_Exposure,52,33.157,23,29
+E00177,oral iron,oral iron,Drug_Chemical,5,2.883,0,5
+E00178,oxidative stress,oxidative stress,Biological_Process,23,14.108,6,17
+E00179,parathyroid hormone,parathyroid hormone,Biomarker_LabIndicator,7,4.324,2,5
+E00180,parathyroidectomy,Parathyroidectomy,Procedure_Treatment,16,9.598,2,14
+E00181,particulate matter,particulate matter,RiskFactor_Exposure,1,0.579,0,1
+E00182,patiromer,patiromer,Drug_Chemical,2,1.303,1,1
+E00183,peritoneal dialysis,peritoneal dialysis,Procedure_Treatment,113,76.518,59,54
+E00184,peritonitis,peritonitis,Disease,22,14.659,11,11
+E00185,pharmacotherapy,pharmacotherapy,Procedure_Treatment,3,1.719,0,3
+E00186,phosphate,phosphate,Drug_Chemical,33,20.017,8,25
+E00187,phosphate binders,phosphate binders,Drug_Chemical,3,1.737,0,3
+E00188,phosphorus,phosphorus,Drug_Chemical,21,12.877,5,16
+E00189,pkd,PKD,Disease,2,1.149,0,2
+E00190,pm10,PM10,Biomarker_LabIndicator,1,0.547,0,1
+E00191,pm2.5,PM2.5,Biomarker_LabIndicator,14,8.573,3,11
+E00192,polycystic kidney disease,polycystic kidney disease,Disease,13,7.680,2,11
+E00193,potassium,potassium,Drug_Chemical,29,17.656,5,24
+E00194,potassium binders,potassium binders,Drug_Chemical,2,1.158,0,2
+E00195,poverty,poverty,RiskFactor_Exposure,3,1.882,1,2
+E00196,procedural complications,procedural complications,Outcome,4,2.252,0,4
+E00197,protein synthesis,protein synthesis,Biological_Process,3,1.705,0,3
+E00198,protein-energy wasting,protein-energy wasting,Disease,9,5.251,1,8
+E00199,proteinuria,proteinuria,Biomarker_LabIndicator,53,33.865,24,29
+E00200,pth,PTH,Biomarker_LabIndicator,12,7.330,2,10
+E00201,quality of life,quality of life,Outcome,68,46.046,32,36
+E00202,re-hospitalization,re-hospitalization,Outcome,2,1.169,0,2
+E00203,readmission,readmission,Outcome,30,19.448,15,15
+E00204,rehospitalization,rehospitalization,Outcome,16,9.611,3,13
+E00205,renal anaemia,renal anaemia,Disease,2,1.158,0,2
+E00206,renal anemia,renal anemia,Disease,8,4.729,0,8
+E00207,renal cell carcinoma,renal cell carcinoma,Disease,3,1.705,0,3
+E00208,renal failure,renal failure,Disease,36,22.587,11,25
+E00209,renal fibrosis,renal fibrosis,Biological_Process,8,4.600,0,8
+E00210,renal outcomes,renal outcomes,Outcome,28,17.559,11,17
+E00211,renal recovery,renal recovery,Biological_Process,3,1.766,0,3
+E00212,renal replacement therapy,renal replacement therapy,Procedure_Treatment,63,41.933,32,31
+E00213,renal survival,renal survival,Outcome,2,1.158,0,2
+E00214,renal transplantation,renal transplantation,Procedure_Treatment,29,17.871,9,20
+E00215,rivaroxaban,rivaroxaban,Drug_Chemical,20,11.609,1,19
+E00216,sacubitril/valsartan,sacubitril/valsartan,Drug_Chemical,23,13.747,4,19
+E00217,safety outcomes,safety outcomes,Outcome,2,1.158,0,2
+E00218,sarcopenia,sarcopenia,Disease,37,21.831,5,32
+E00219,secondary hyperparathyroidism,secondary hyperparathyroidism,Disease,6,3.419,0,6
+E00220,selenium,selenium,Drug_Chemical,7,4.053,0,7
+E00221,sepsis,sepsis,Disease,16,10.369,8,8
+E00222,sevelamer,sevelamer,Drug_Chemical,14,8.079,0,14
+E00223,sglt2 inhibitors,SGLT2 inhibitors,Drug_Chemical,59,39.279,30,29
+E00224,smoking,smoking,RiskFactor_Exposure,24,14.466,5,19
+E00225,sodium,sodium,Drug_Chemical,109,70.540,46,63
+E00226,sodium bicarbonate,Sodium bicarbonate,Drug_Chemical,3,1.647,0,3
+E00227,sodium zirconium cyclosilicate,Sodium Zirconium Cyclosilicate,Drug_Chemical,3,1.878,1,2
+E00228,stroke,stroke,Disease,62,39.537,22,40
+E00229,survival,survival,Outcome,123,83.021,63,60
+E00230,systemic embolism,systemic embolism,Outcome,1,0.579,0,1
+E00231,systolic blood pressure,systolic blood pressure,Biomarker_LabIndicator,18,11.145,6,12
+E00232,t2dm,T2DM,Disease,40,24.568,9,31
+E00233,thromboembolic events,thromboembolic events,Outcome,8,4.661,0,8
+E00234,transferrin saturation,transferrin saturation,Biomarker_LabIndicator,6,3.430,0,6
+E00235,transplant failure,Transplant failure,Outcome,3,1.705,0,3
+E00236,transplantation,transplantation,Procedure_Treatment,62,40.099,25,37
+E00237,tsat,TSAT,Biomarker_LabIndicator,6,3.541,1,5
+E00238,tumor necrosis factor-alpha,tumor necrosis factor-alpha,Biomarker_LabIndicator,2,1.140,0,2
+E00239,type 2 diabetes,type 2 diabetes,Disease,38,24.109,15,23
+E00240,type 2 diabetes mellitus,type 2 diabetes mellitus,Disease,20,12.411,7,13
+E00241,uacr,UACR,Biomarker_LabIndicator,23,14.389,7,16
+E00242,urea,urea,Drug_Chemical,38,23.906,14,24
+E00243,uremia,uremia,Disease,11,6.556,2,9
+E00244,uric acid,uric acid,Drug_Chemical,30,18.109,6,24
+E00245,valsartan,valsartan,Drug_Chemical,4,2.304,0,4
+E00246,valve surgery,valve surgery,Procedure_Treatment,5,2.878,0,5
+E00247,vascular access,vascular access,Procedure_Treatment,28,17.256,9,19
+E00248,vascular calcification,vascular calcification,Disease,10,6.150,3,7
+E00249,ventricular remodeling,ventricular remodeling,Biological_Process,2,1.263,1,1
+E00250,vitamin d,vitamin D,Drug_Chemical,25,14.641,2,23
+E00251,vitamin k antagonists,vitamin K antagonists,Drug_Chemical,4,2.497,1,3
+E00252,vka,VKA,Drug_Chemical,9,5.410,2,7
+E00253,vkas,VKAs,Drug_Chemical,11,7.043,5,6
+E00254,warfarin,warfarin,Drug_Chemical,14,8.486,3,11
+E00255,zinc,zinc,Drug_Chemical,3,1.727,0,3
+E00256,zn,Zn,Drug_Chemical,1,0.579,0,1

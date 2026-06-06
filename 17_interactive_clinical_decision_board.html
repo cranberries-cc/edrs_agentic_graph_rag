@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical Decision Board</title>
+  <script src="assets/cytoscape.min.js"></script>
+  <script src="assets/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-2: #f0f4f3;
+      --ink: #18212a;
+      --muted: #64707a;
+      --line: #d8dedb;
+      --line-strong: #bac5c1;
+      --blue: #2867a8;
+      --teal: #22736f;
+      --green: #2f7d4f;
+      --amber: #a46916;
+      --red: #b0443e;
+      --violet: #6f5a9b;
+      --shadow: 0 12px 28px rgba(24, 33, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+    body { overflow: hidden; }
+    button, input, select { font: inherit; }
+    .app {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr) 360px;
+      grid-template-rows: 62px minmax(0, 1fr);
+      background: var(--bg);
+    }
+    header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfb;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 286px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #e8f1ef;
+      color: var(--teal);
+      border: 1px solid #c8dbd6;
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .brand strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.15;
+      font-weight: 760;
+    }
+    .brand span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    select, input[type="search"] {
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      padding: 0 10px;
+      min-width: 0;
+      outline: none;
+    }
+    select:focus, input[type="search"]:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(34, 115, 111, 0.12); }
+    .case-select { width: 270px; }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 190px;
+    }
+    .search-box input {
+      width: 100%;
+      padding-left: 34px;
+    }
+    .search-box svg {
+      width: 16px;
+      height: 16px;
+      position: absolute;
+      top: 10px;
+      left: 11px;
+      color: var(--muted);
+    }
+    .filter-select { width: 132px; }
+    button {
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { border-color: var(--line-strong); background: #f8faf9; }
+    .icon-button {
+      width: 36px;
+      padding: 0;
+      flex: 0 0 auto;
+    }
+    button svg { width: 16px; height: 16px; }
+    aside {
+      min-height: 0;
+      overflow: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+    }
+    aside.right {
+      border-left: 1px solid var(--line);
+      border-right: 0;
+      background: #fbfcfb;
+    }
+    main {
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      background: #f3f5f4;
+    }
+    .panel-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 760;
+    }
+    .panel-head span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .issue-list {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+    }
+    .issue-item {
+      width: 100%;
+      height: auto;
+      align-items: stretch;
+      justify-content: stretch;
+      text-align: left;
+      white-space: normal;
+      border-radius: 8px;
+      padding: 11px;
+      display: grid;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .issue-item.active {
+      border-color: var(--teal);
+      box-shadow: inset 3px 0 0 var(--teal), var(--shadow);
+      background: #fcfffe;
+    }
+    .issue-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .issue-title {
+      font-size: 14px;
+      font-weight: 720;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .issue-fact {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .mini-metrics {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 22px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      line-height: 1.1;
+      border: 1px solid var(--line);
+      background: #f8faf9;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge svg { width: 13px; height: 13px; }
+    .risk-high { color: var(--red); background: #fff0ef; border-color: #efc4c1; }
+    .risk-mid { color: var(--amber); background: #fff7e8; border-color: #e9cc99; }
+    .risk-pending { color: #5f6670; background: #f0f2f4; border-color: #d2d7dc; }
+    .source-pubmed { color: var(--blue); background: #edf5ff; border-color: #c8dcf1; }
+    .source-pdf { color: var(--green); background: #eef8f1; border-color: #c9e5d0; }
+    .source-drug { color: var(--amber); background: #fff7e8; border-color: #ebd0a1; }
+    .source-guide { color: var(--teal); background: #eef8f6; border-color: #c8e2dd; }
+    .source-none { color: #666; background: #f0f2f4; border-color: #d2d7dc; }
+    .summary-band {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfb;
+    }
+    .stat {
+      min-height: 72px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 10px 12px;
+      display: grid;
+      align-content: center;
+      gap: 5px;
+    }
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+    .stat strong {
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 780;
+    }
+    .detail {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .issue-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 15px;
+    }
+    .issue-header h1 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.25;
+      font-weight: 780;
+      overflow-wrap: anywhere;
+    }
+    .issue-header p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
+      gap: 14px;
+    }
+    .section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-width: 0;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 740;
+    }
+    .section-title svg { width: 16px; height: 16px; color: var(--teal); }
+    .kv {
+      display: grid;
+      gap: 10px;
+      padding: 13px;
+    }
+    .kv-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .kv-row label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .kv-row div { overflow-wrap: anywhere; }
+    .graph-wrap {
+      height: 360px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 8px 8px;
+    }
+    #issue-graph {
+      position: absolute;
+      inset: 0;
+      background: #fbfcfb;
+    }
+    .empty-graph {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 24px;
+    }
+    .evidence-list {
+      display: grid;
+      gap: 10px;
+      padding: 13px;
+    }
+    .evidence-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px;
+      display: grid;
+      gap: 8px;
+      background: #fff;
+      min-width: 0;
+      width: 100%;
+      white-space: normal;
+      text-align: left;
+      justify-content: stretch;
+    }
+    .evidence-item.active { border-color: var(--teal); box-shadow: inset 3px 0 0 var(--teal); }
+    .triple {
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 680;
+      overflow-wrap: anywhere;
+    }
+    .snippet {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .right-content {
+      display: grid;
+      gap: 12px;
+      padding: 12px;
+    }
+    .side-section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .side-section h3 {
+      margin: 0;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 740;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .side-section h3 svg { width: 16px; height: 16px; color: var(--teal); }
+    .side-body {
+      padding: 11px 12px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .fact-pill, .missing-item, .constraint-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 9px;
+      background: #fbfcfb;
+      overflow-wrap: anywhere;
+    }
+    .fact-pill strong {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 650;
+    }
+    .missing-item {
+      width: 100%;
+      height: auto;
+      justify-content: flex-start;
+      text-align: left;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      white-space: normal;
+    }
+    .missing-item.checked {
+      background: #eef8f6;
+      border-color: #c8e2dd;
+      color: #265d59;
+    }
+    .missing-item svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    .constraint-item {
+      color: #4c5963;
+      background: #fffdf7;
+      border-color: #e6d7b7;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: #1f2b36;
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+      z-index: 20;
+    }
+    .toast.show { opacity: 1; }
+    .empty-list {
+      padding: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    @media (max-width: 1180px) {
+      .app {
+        grid-template-columns: 300px minmax(0, 1fr);
+        grid-template-rows: 62px minmax(0, 1fr) 340px;
+      }
+      aside.right {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      .right-content {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+      }
+      .summary-band { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      body { overflow: auto; }
+      .app {
+        min-height: 100vh;
+        height: auto;
+        display: block;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        min-height: 62px;
+        flex-wrap: wrap;
+        padding: 10px;
+      }
+      .brand { min-width: 100%; }
+      .toolbar { flex-wrap: wrap; width: 100%; }
+      .case-select, .filter-select, .search-box { width: 100%; flex: 1 1 100%; }
+      aside, main, aside.right {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        border: 0;
+      }
+      .section-grid, .right-content, .summary-band {
+        grid-template-columns: 1fr;
+      }
+      .graph-wrap { height: 300px; }
+      .issue-header { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-mark"><i data-lucide="activity"></i></div>
+        <div>
+          <strong>Clinical Decision Board</strong>
+          <span>患者A：维持性血液透析透析前评估 · 2 个病例 · 2026-06-04 00:51</span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="case-select" class="case-select" aria-label="病例"></select>
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input id="query" type="search" placeholder="检索问题、事实、证据或缺失信息" aria-label="检索">
+        </div>
+        <select id="risk-filter" class="filter-select" aria-label="风险筛选">
+          <option value="all">全部风险</option>
+          <option value="高">高风险</option>
+          <option value="中">中风险</option>
+          <option value="待评估">待评估</option>
+        </select>
+        <select id="source-filter" class="filter-select" aria-label="来源筛选">
+          <option value="all">全部来源</option>
+          <option value="pubmed">PubMed</option>
+          <option value="pdf">PDF/指南</option>
+          <option value="insufficient">证据不足</option>
+        </select>
+        <button id="reset" class="icon-button" title="重置筛选" aria-label="重置筛选"><i data-lucide="rotate-ccw"></i></button>
+        <button id="copy" class="icon-button" title="复制当前问题摘要" aria-label="复制当前问题摘要"><i data-lucide="copy"></i></button>
+      </div>
+    </header>
+
+    <aside>
+      <div class="panel-head">
+        <h2>临床问题</h2>
+        <span id="issue-count"></span>
+      </div>
+      <div id="issue-list" class="issue-list"></div>
+    </aside>
+
+    <main>
+      <div id="summary" class="summary-band"></div>
+      <div id="detail" class="detail"></div>
+    </main>
+
+    <aside class="right">
+      <div class="panel-head">
+        <h2>病例与边界</h2>
+        <span id="case-id"></span>
+      </div>
+      <div id="right-content" class="right-content"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script id="board-data" type="application/json">{"generated_at":"2026-06-04 00:51","default_case_id":"patientA","cases":[{"patient":{"name":"患者A","age":"79","sex":"女"},"board_rows":[{"issue_id":"volume_bp","clinical_issue":"容量/血压与透析处方","patient_fact":"透前 BP 153/85 mmHg；透后 BP 123/87 mmHg；体重 59.5 -> 58.4 kg；干体重 58.5 kg；设置脱水 1200 ml","agent_judgment":"需要结合连续血压、透析间期体重和症状判断容量/脱水策略；当前证据不能单独决定处方调整。","evidence_source":"PubMed 11 条(core 11)；PDF 8 条(guideline_plus_label:4/guideline_consensus:4)","missing_information":"透析间期体重增长；血压趋势；低血压症状；干体重","risk_level":"中","task_id":"dialysis_prescription","pubmed_edge_count":11,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"end-stage renal disease REQUIRES maintenance hemodialysis","tier":"core","role":"REQUIRES","snippet":"METHODS: Using the database of Hemodialysis Center in Taizhou Second People's Hospital, 268 ESRD patients undergoing maintenance hemodialysis (MHD) f..."},{"source":"PubMed","triple":"renal failure REQUIRES dialysis","tier":"core","role":"REQUIRES","snippet":"It is the most common inherited cause of end-stage renal failure, with more than 50% of patients requiring dialysis by the age of 60 years."},{"source":"guideline plus label","triple":"慢性肾脏病 CAUSES 贫血","tier":"core","role":"risk_or_complication","snippet":"3 结语在 《 柳叶刀 》 杂志发表的 1990 — 2017 年全球慢性疾病负担系统分析中指出 ， 全球慢性肾脏病负担重 ， 中国罹患人数居全球首位 ， 贫血发生率超过 50 % ， 进入终末期肾脏病的贫血发生率超过 90 % ［ 14 ］ 。"},{"source":"guideline consensus","triple":"维持性血液透析 TREATS 高血压","tier":"core","role":"treatment_or_indication","snippet":"2015 年 《 中国血液透析充分性临床实践指南 》 提出维持性血液透析患者高血压控制的靶目标 ： 透析前收缩压＜ 160 mmHg 。"}]},{"issue_id":"anemia","clinical_issue":"贫血与 ESA/铁代谢","patient_fact":"Hb/HGB 100 g/L；ESA/促红素用药：人促红素注射液 5000 IU","agent_judgment":"存在贫血管理关注点；PDF/指南可支持 Hb 监测和 ESA 相关证据，但剂量调整需铁代谢、Hb 趋势和本地规范。","evidence_source":"PubMed 5 条(core 5)；PDF 8 条(guideline_consensus:6/guideline_plus_label:2)","missing_information":"铁蛋白；转铁蛋白饱和度；ESA；Hb 趋势","risk_level":"中","task_id":"anemia","pubmed_edge_count":5,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"hemoglobin ASSOCIATED_WITH survival","tier":"core","role":"ASSOCIATED_WITH","snippet":"Higher hemoglobin is associated with better survival in coronary artery disease, heart failure with reduced ejection fraction, and chronic kidney dis..."},{"source":"PubMed","triple":"eGFR ASSOCIATED_WITH anemia","tier":"core","role":"ASSOCIATED_WITH","snippet":"Severe anemia was associated with worse kidney function (median eGFR 28.9 vs 62.9 mL/min/1.73 m2 for non-anemic, p-value < 0.001) and higher initial ..."},{"source":"guideline plus label","triple":"慢性肾脏病 REQUIRES 血红蛋白","tier":"core","role":"monitoring_requirement","snippet":"TREAT 研究是 1 项多中心 、 随机 、 对照试验 ， 涉及 4038 例中度贫血的糖尿病 CKD 患者 ， 试验组应用达依泊汀 - α ， 治疗目标 Hb 水平为 130 g/L ， 对照组为安慰剂 ， Hb 目标值为 90 g/L ， 结果未能显示目标 Hb 水平为 130 g/L 对心..."},{"source":"guideline plus label","triple":"慢性肾脏病 CAUSES 贫血","tier":"core","role":"risk_or_complication","snippet":"3 结语在 《 柳叶刀 》 杂志发表的 1990 — 2017 年全球慢性疾病负担系统分析中指出 ， 全球慢性肾脏病负担重 ， 中国罹患人数居全球首位 ， 贫血发生率超过 50 % ， 进入终末期肾脏病的贫血发生率超过 90 % ［ 14 ］ 。"}]},{"issue_id":"ckd_mbd","clinical_issue":"钾钙磷与 CKD-MBD","patient_fact":"K 4.30 mmol/L；Ca 2.27 mmol/L；Pi 1.81 mmol/L","agent_judgment":"钾钙磷/CKD-MBD 需要结合本例化验、PTH、25-OH 维生素D和用药清单；图谱证据只做风险和监测提示。","evidence_source":"PubMed 5 条(core 5)；PDF 8 条(guideline_plus_label:6/guideline_consensus:2)","missing_information":"PTH；25-OH；钙磷乘积；磷结合剂；活性维D","risk_level":"中","task_id":"electrolyte_ckd_mbd","pubmed_edge_count":5,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"phosphate ASSOCIATED_WITH mortality","tier":"core","role":"ASSOCIATED_WITH","snippet":"In subgroup analyses, the lower adopted phosphate range was significantly associated with mortality only in patients <60 years."},{"source":"PubMed","triple":"potassium ASSOCIATED_WITH chronic kidney disease","tier":"core","role":"ASSOCIATED_WITH","snippet":"BACKGROUND: Lower potassium intake is associated with a higher risk of chronic kidney disease (CKD) in the general population."},{"source":"guideline plus label","triple":"高钙血症 REQUIRES 血清钙","tier":"core","role":"monitoring_requirement","snippet":"因此用中毒剂量的普通维生素 D 代替活性维生素 D 或其类似物时 ，需严密监测血钙 ，慎防高钙血症的发生 。"},{"source":"guideline plus label","triple":"骨化三醇 IMPROVES 血清钙","tier":"core","role":"lab_effect","snippet":"临床研究显示加用 rhPTH1- 84后，元素钙和骨化三醇用量可显著降低甚至停用 ，血磷水平显著降低， 尿钙水平不增加或维持正常范围"}]},{"issue_id":"vascular_access","clinical_issue":"血管通路/内瘘","patient_fact":"左前臂动静脉内瘘/自体内瘘","agent_judgment":"血管通路证据较多，适合作为透前检查清单提示；仍需现场通路体征和穿刺/血流记录。","evidence_source":"PubMed 2 条(core 2)；PDF 8 条(guideline_consensus:8)","missing_information":"震颤；杂音；穿刺；渗血；感染；狭窄；血流量","risk_level":"中","task_id":"vascular_access","pubmed_edge_count":2,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"end-stage renal disease REQUIRES hemodialysis","tier":"core","role":"REQUIRES","snippet":"INTRODUCTION: This meta-analysis seeks to evaluate the efficacy of direct oral anticoagulants (DOACs) versus vitamin K antagonists (VKA) in individua..."},{"source":"PubMed","triple":"end-stage renal disease REQUIRES arteriovenous fistula","tier":"core","role":"REQUIRES","snippet":"METHODS: We included all ESRD patients undergoing first-time AVF creation between March and August 2024 at Haidian Hospital, Beijing (n = 249)."},{"source":"guideline consensus","triple":"动静脉内瘘 TREATS 血管通路狭窄","tier":"core","role":"treatment_or_indication","snippet":"6 AVG 并发症的处理 6 . 1 血管狭窄 [ 1 - 3 , 42 ] AVG 血管狭窄最常发生在静脉吻合口附近及穿刺部位 ， 检查方法同 AVF 。"},{"source":"guideline consensus","triple":"动静脉内瘘 TREATS 血栓形成","tier":"core","role":"treatment_or_indication","snippet":"内瘘重建等 ， 同时应注意治疗 / 去除血栓形成的病因 / 诱因 。"}]},{"issue_id":"anticoag_medication","clinical_issue":"抗凝与用药安全","patient_fact":"低分子量肝素钠注射液 2000 IU 静脉注射","agent_judgment":"存在抗凝/用药安全关注点；当前图谱不能自动判断具体剂量适宜性，必须回到原说明书、指南和本地规范。","evidence_source":"PDF 7 条(guideline_consensus:7)","missing_information":"过敏史；透析器凝血；出血史；血小板；压迫时间","risk_level":"高","task_id":"anticoagulation_medication","pubmed_edge_count":0,"pdf_evidence_count":7,"top_evidence":[{"source":"guideline consensus","triple":"肝素 TREATS 血栓形成","tier":"core","role":"treatment_or_indication","snippet":"建议治疗前肝素化 ， 阻断血流时间不易过长 ， 以防止新鲜血栓形成 。"},{"source":"guideline consensus","triple":"血栓形成 REQUIRES 肝素","tier":"core","role":"treatment_requirement","snippet":"建议治疗前肝素化 ， 阻断血流时间不易过长 ， 以防止新鲜血栓形成 。"}]},{"issue_id":"diabetes_comorbidity","clinical_issue":"糖尿病/合并症风险","patient_fact":"肾性高血压；2型糖尿病","agent_judgment":"糖尿病/高血压/心血管合并症用于总体风险分层；不能据此直接推断个体预后或调整用药。","evidence_source":"PubMed 9 条(core 9)；PDF 8 条(guideline_plus_label:3/guideline_consensus:3/drug_label:2)","missing_information":"HbA1c；血糖；低血糖；降糖药","risk_level":"中","task_id":"risk_prognosis","pubmed_edge_count":9,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"chronic kidney disease INCREASES_RISK_OF complications","tier":"core","role":"INCREASES_RISK_OF","snippet":"Vulnerable populations, including those with chronic obstructive pulmonary disease, heart disease, diabetes, chronic kidney disease, obesity, and the..."},{"source":"PubMed","triple":"chronic kidney disease INCREASES_RISK_OF mortality","tier":"core","role":"INCREASES_RISK_OF","snippet":"Compared with the general population, patients with CKD experience a higher risk of fracture and fracture-related morbidity and mortality."},{"source":"guideline plus label","triple":"慢性肾脏病 CAUSES 心力衰竭","tier":"core","role":"risk_or_complication","snippet":"CKD 合并 LVH 的患者发生心力衰竭 (heart failure,HF) 、 心律失常及死亡风险均明显增加 [ 17 - 19 ] 。"},{"source":"guideline plus label","triple":"慢性肾脏病 REQUIRES 血红蛋白","tier":"core","role":"monitoring_requirement","snippet":"TREAT 研究是 1 项多中心 、 随机 、 对照试验 ， 涉及 4038 例中度贫血的糖尿病 CKD 患者 ， 试验组应用达依泊汀 - α ， 治疗目标 Hb 水平为 130 g/L ， 对照组为安慰剂 ， Hb 目标值为 90 g/L ， 结果未能显示目标 Hb 水平为 130 g/L 对心..."}]}],"linked_entities":{"pubmed_count":20,"pdf_count":17},"usage_constraints":["本 Board 是证据召回和风险提示，不是医嘱。","具体剂量、禁忌、透析相关调整和给药时机必须回到原说明书、指南、本地规范和医生判断。","ASSOCIATED_WITH 只表示相关，不能表述为因果。","context-only 证据不能参与路径推理，只能作为解释或证据不足提示。"],"case_id":"patientA","case_name":"患者A：维持性血液透析透析前评估","case_file":"患者A_透析前诊疗资料与处方总结.md","json_file":"16_patientA_clinical_decision_board.json","markdown_file":"16_patientA_clinical_decision_board.md","summary":{"issue_count":6,"risk_counts":{"中":5,"高":1},"high_risk_count":1,"total_pubmed_edges":32,"total_pdf_evidence":47,"visible_evidence_count":22}},{"patient":{"name":"当前病例","age":"68","sex":"男"},"board_rows":[{"issue_id":"volume_bp","clinical_issue":"容量/血压与透析处方","patient_fact":"病例未提供完整透析处方/容量数据","agent_judgment":"需要结合连续血压、透析间期体重和症状判断容量/脱水策略；当前证据不能单独决定处方调整。","evidence_source":"PubMed 11 条(core 11)；PDF 8 条(guideline_consensus:5/guideline_plus_label:3)","missing_information":"透析间期体重增长；血压趋势；低血压症状；干体重","risk_level":"中","task_id":"dialysis_prescription","pubmed_edge_count":11,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"end-stage renal disease REQUIRES maintenance hemodialysis","tier":"core","role":"REQUIRES","snippet":"METHODS: Using the database of Hemodialysis Center in Taizhou Second People's Hospital, 268 ESRD patients undergoing maintenance hemodialysis (MHD) f..."},{"source":"PubMed","triple":"renal failure REQUIRES dialysis","tier":"core","role":"REQUIRES","snippet":"It is the most common inherited cause of end-stage renal failure, with more than 50% of patients requiring dialysis by the age of 60 years."},{"source":"guideline consensus","triple":"维持性血液透析 TREATS 高血压","tier":"core","role":"treatment_or_indication","snippet":"2015 年 《 中国血液透析充分性临床实践指南 》 提出维持性血液透析患者高血压控制的靶目标 ： 透析前收缩压＜ 160 mmHg 。"},{"source":"guideline consensus","triple":"血液透析 TREATS 高血压","tier":"supporting","role":"treatment_or_indication","snippet":"来自接受阿替洛尔和赖诺普利治疗的血液透析患者高血压 ( hemodialysis pa - tients treated with Atenolol and Lisinopril ， HDPAL) 研究表明 ： 将家庭收缩压降低到 140 mmHg •• 567 。"}]},{"issue_id":"anemia","clinical_issue":"贫血与 ESA/铁代谢","patient_fact":"Hb/HGB 90 g/L","agent_judgment":"存在贫血管理关注点；PDF/指南可支持 Hb 监测和 ESA 相关证据，但剂量调整需铁代谢、Hb 趋势和本地规范。","evidence_source":"PubMed 1 条(core 1)；PDF 8 条(guideline_consensus:7/guideline_plus_label:1)","missing_information":"铁蛋白；转铁蛋白饱和度；ESA；Hb 趋势","risk_level":"中","task_id":"anemia","pubmed_edge_count":1,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"Hb ASSOCIATED_WITH mortality","tier":"core","role":"ASSOCIATED_WITH","snippet":"Lower Hb levels were significantly associated with increased mortality risk (p for trend < 0.01)."},{"source":"guideline plus label","triple":"慢性肾脏病 REQUIRES 血红蛋白","tier":"core","role":"monitoring_requirement","snippet":"TREAT 研究是 1 项多中心 、 随机 、 对照试验 ， 涉及 4038 例中度贫血的糖尿病 CKD 患者 ， 试验组应用达依泊汀 - α ， 治疗目标 Hb 水平为 130 g/L ， 对照组为安慰剂 ， Hb 目标值为 90 g/L ， 结果未能显示目标 Hb 水平为 130 g/L 对心..."},{"source":"guideline consensus","triple":"促红细胞生成素 IMPROVES 血红蛋白","tier":"core","role":"lab_effect","snippet":"2021 年 《 中国肾性贫血诊治临床实践指南 》 中推荐 ： 高剂量 ESAs 增加心血管事件 、 死亡及肿瘤复发风险 ， Hb ≥ 90 g/L 合并 HF 的 CKD 患者不建议使用 ESAs 治疗 [ 122 ] 。"}]},{"issue_id":"ckd_mbd","clinical_issue":"钾钙磷与 CKD-MBD","patient_fact":"K 5.8 mmol/L","agent_judgment":"钾钙磷/CKD-MBD 需要结合本例化验、PTH、25-OH 维生素D和用药清单；图谱证据只做风险和监测提示。","evidence_source":"PubMed 2 条(core 2)；PDF 8 条(guideline_plus_label:6/drug_label:2)","missing_information":"PTH；25-OH；钙磷乘积；磷结合剂；活性维D","risk_level":"中","task_id":"electrolyte_ckd_mbd","pubmed_edge_count":2,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"potassium ASSOCIATED_WITH chronic kidney disease","tier":"core","role":"ASSOCIATED_WITH","snippet":"BACKGROUND: Lower potassium intake is associated with a higher risk of chronic kidney disease (CKD) in the general population."},{"source":"PubMed","triple":"hemodialysis ASSOCIATED_WITH phosphate","tier":"core","role":"ASSOCIATED_WITH","snippet":"Conversely, dialysis modality (OL-HDF vs HD) and substitution volume were not significantly associated with phosphate removal."},{"source":"guideline plus label","triple":"高钙血症 REQUIRES 血清钙","tier":"core","role":"monitoring_requirement","snippet":"因此用中毒剂量的普通维生素 D 代替活性维生素 D 或其类似物时 ，需严密监测血钙 ，慎防高钙血症的发生 。"},{"source":"drug label","triple":"血液透析 TREATS 高磷血症","tier":"core","role":"treatment_or_indication","snippet":"• 在中国血液透析患者中，碳酸司维拉姆与安慰剂的平行试验在一个双盲、安慰剂对照试验中，205名在为期 2周磷结合剂洗脱期后出现高磷血症（血清磷水平> 1.78 mmol/L[5.5mg/dL]）的中国血液透析患者随机接受为期 8周的碳酸司维拉姆 （N=135）或安慰剂（N=70）治疗。"}]},{"issue_id":"vascular_access","clinical_issue":"血管通路/内瘘","patient_fact":"病例未提供明确血管通路类型/检查记录","agent_judgment":"血管通路证据较多，适合作为透前检查清单提示；仍需现场通路体征和穿刺/血流记录。","evidence_source":"PubMed 2 条(core 2)；PDF 8 条(guideline_consensus:8)","missing_information":"震颤；杂音；穿刺；渗血；感染；狭窄；血流量","risk_level":"中","task_id":"vascular_access","pubmed_edge_count":2,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"end-stage renal disease REQUIRES hemodialysis","tier":"core","role":"REQUIRES","snippet":"INTRODUCTION: This meta-analysis seeks to evaluate the efficacy of direct oral anticoagulants (DOACs) versus vitamin K antagonists (VKA) in individua..."},{"source":"PubMed","triple":"end-stage renal disease REQUIRES arteriovenous fistula","tier":"core","role":"REQUIRES","snippet":"METHODS: We included all ESRD patients undergoing first-time AVF creation between March and August 2024 at Haidian Hospital, Beijing (n = 249)."},{"source":"guideline consensus","triple":"内瘘功能不良 REQUIRES 维持性血液透析","tier":"supporting","role":"treatment_requirement","snippet":"② 维持性血液透析患者通路失功 ： 当维持性血液透析患者的自体动静脉内瘘 、 人工血管移植物或隧道式导管不能提供满足透析处方需求的血流量或因感染等原因无法继续使用时 ， 需要建立临时血管通路时"},{"source":"guideline consensus","triple":"内瘘功能不良 REQUIRES 血液透析","tier":"supporting","role":"treatment_requirement","snippet":"② 维持性血液透析患者通路失功 ： 当维持性血液透析患者的自体动静脉内瘘 、 人工血管移植物或隧道式导管不能提供满足透析处方需求的血流量或因感染等原因无法继续使用时 ， 需要建立临时血管通路时"}]},{"issue_id":"anticoag_medication","clinical_issue":"抗凝与用药安全","patient_fact":"阿哌沙班","agent_judgment":"存在抗凝/用药安全关注点；当前图谱不能自动判断具体剂量适宜性，必须回到原说明书、指南和本地规范。","evidence_source":"未召回足够证据","missing_information":"过敏史；透析器凝血；出血史；血小板；压迫时间","risk_level":"高","task_id":"anticoagulation_medication","pubmed_edge_count":0,"pdf_evidence_count":0,"top_evidence":[]},{"issue_id":"diabetes_comorbidity","clinical_issue":"糖尿病/合并症风险","patient_fact":"2型糖尿病；高血压；房颤；心力衰竭","agent_judgment":"糖尿病/高血压/心血管合并症用于总体风险分层；不能据此直接推断个体预后或调整用药。","evidence_source":"PubMed 8 条(core 8)；PDF 8 条(guideline_consensus:6/guideline_plus_label:2)","missing_information":"HbA1c；血糖；低血糖；降糖药","risk_level":"中","task_id":"risk_prognosis","pubmed_edge_count":8,"pdf_evidence_count":8,"top_evidence":[{"source":"PubMed","triple":"end-stage renal disease INCREASES_RISK_OF mortality","tier":"core","role":"INCREASES_RISK_OF","snippet":"BACKGROUND: Patients with end-stage renal disease (ESRD) face a significantly elevated risk of cardiovascular morbidity and mortality, with left vent..."},{"source":"PubMed","triple":"type 2 diabetes mellitus INCREASES_RISK_OF complications","tier":"core","role":"INCREASES_RISK_OF","snippet":"BACKGROUND: People living with alcohol use disorder (AUD) who develop type 2 diabetes (T2DM) may be at higher risk of diabetes complications."},{"source":"guideline plus label","triple":"慢性肾脏病 CAUSES 心力衰竭","tier":"core","role":"risk_or_complication","snippet":"CKD 合并 LVH 的患者发生心力衰竭 (heart failure,HF) 、 心律失常及死亡风险均明显增加 [ 17 - 19 ] 。"},{"source":"guideline plus label","triple":"慢性肾脏病 REQUIRES 血红蛋白","tier":"core","role":"monitoring_requirement","snippet":"TREAT 研究是 1 项多中心 、 随机 、 对照试验 ， 涉及 4038 例中度贫血的糖尿病 CKD 患者 ， 试验组应用达依泊汀 - α ， 治疗目标 Hb 水平为 130 g/L ， 对照组为安慰剂 ， Hb 目标值为 90 g/L ， 结果未能显示目标 Hb 水平为 130 g/L 对心..."}]}],"linked_entities":{"pubmed_count":14,"pdf_count":9},"usage_constraints":["本 Board 是证据召回和风险提示，不是医嘱。","具体剂量、禁忌、透析相关调整和给药时机必须回到原说明书、指南、本地规范和医生判断。","ASSOCIATED_WITH 只表示相关，不能表述为因果。","context-only 证据不能参与路径推理，只能作为解释或证据不足提示。"],"case_id":"demo_esrd_af_hyperkalemia","case_name":"Demo：ESRD合并房颤、心衰、高钾和贫血","case_file":"10_demo_patient_case.txt","json_file":"16_eval_outputs\\demo_esrd_af_hyperkalemia_decision_board.json","markdown_file":"16_eval_outputs\\demo_esrd_af_hyperkalemia_decision_board.md","summary":{"issue_count":6,"risk_counts":{"中":5,"高":1},"high_risk_count":1,"total_pubmed_edges":24,"total_pdf_evidence":40,"visible_evidence_count":19}}]}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("board-data").textContent);
+    const PREDICATES = [
+      "INCREASES_RISK_OF", "DECREASES_RISK_OF", "ASSOCIATED_WITH", "CONTRIBUTES_TO",
+      "COMPARED_WITH", "BIOMARKER_OF", "COMPLICATES", "REGULATES", "PREDICTS",
+      "REQUIRES", "PREVENTS", "IMPROVES", "REDUCES", "TREATS", "CAUSES"
+    ];
+    const state = {
+      caseId: DATA.default_case_id,
+      issueId: "",
+      query: "",
+      risk: "all",
+      source: "all",
+      activeEvidence: -1
+    };
+    let cy = null;
+    const els = {
+      caseSelect: document.getElementById("case-select"),
+      query: document.getElementById("query"),
+      riskFilter: document.getElementById("risk-filter"),
+      sourceFilter: document.getElementById("source-filter"),
+      reset: document.getElementById("reset"),
+      copy: document.getElementById("copy"),
+      issueList: document.getElementById("issue-list"),
+      issueCount: document.getElementById("issue-count"),
+      summary: document.getElementById("summary"),
+      detail: document.getElementById("detail"),
+      right: document.getElementById("right-content"),
+      caseId: document.getElementById("case-id"),
+      toast: document.getElementById("toast")
+    };
+
+    function h(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function currentCase() {
+      return DATA.cases.find(item => item.case_id === state.caseId) || DATA.cases[0];
+    }
+
+    function rowsForCase() {
+      return currentCase().board_rows || [];
+    }
+
+    function evidenceText(row) {
+      const chunks = [
+        row.clinical_issue, row.patient_fact, row.agent_judgment,
+        row.evidence_source, row.missing_information, row.risk_level
+      ];
+      (row.top_evidence || []).forEach(item => {
+        chunks.push(item.source, item.triple, item.tier, item.role, item.snippet);
+      });
+      return chunks.join(" ").toLowerCase();
+    }
+
+    function sourceMatches(row) {
+      if (state.source === "all") return true;
+      const pubmed = Number(row.pubmed_edge_count || 0);
+      const pdf = Number(row.pdf_evidence_count || 0);
+      if (state.source === "pubmed") return pubmed > 0;
+      if (state.source === "pdf") return pdf > 0;
+      if (state.source === "insufficient") return pubmed + pdf === 0 || String(row.evidence_source || "").includes("未召回");
+      return true;
+    }
+
+    function filteredRows() {
+      const query = state.query.trim().toLowerCase();
+      return rowsForCase().filter(row => {
+        const riskOk = state.risk === "all" || row.risk_level === state.risk;
+        const queryOk = !query || evidenceText(row).includes(query);
+        return riskOk && sourceMatches(row) && queryOk;
+      });
+    }
+
+    function riskClass(level) {
+      if (level === "高") return "risk-high";
+      if (level === "中") return "risk-mid";
+      return "risk-pending";
+    }
+
+    function sourceClass(source) {
+      const value = String(source || "").toLowerCase();
+      if (value.includes("pubmed")) return "source-pubmed";
+      if (value.includes("drug")) return "source-drug";
+      if (value.includes("guideline")) return "source-guide";
+      if (value.includes("pdf") || value.includes("label")) return "source-pdf";
+      return "source-none";
+    }
+
+    function shortText(value, limit) {
+      const text = String(value || "");
+      return text.length > limit ? text.slice(0, limit - 1) + "..." : text;
+    }
+
+    function parseTriple(triple) {
+      const text = String(triple || "");
+      for (const pred of PREDICATES) {
+        const token = " " + pred + " ";
+        const idx = text.indexOf(token);
+        if (idx >= 0) {
+          return {
+            source: text.slice(0, idx).trim(),
+            predicate: pred,
+            target: text.slice(idx + token.length).trim()
+          };
+        }
+      }
+      return { source: text || "证据", predicate: "RELATES_TO", target: "临床问题" };
+    }
+
+    function renderCaseSelect() {
+      els.caseSelect.innerHTML = DATA.cases.map(item =>
+        "<option value=\"" + h(item.case_id) + "\">" + h(item.case_name || item.case_id) + "</option>"
+      ).join("");
+      els.caseSelect.value = state.caseId;
+    }
+
+    function renderSummary() {
+      const c = currentCase();
+      const s = c.summary || {};
+      const linked = c.linked_entities || {};
+      const high = s.high_risk_count || 0;
+      els.caseId.textContent = c.case_id;
+      els.summary.innerHTML = [
+        ["问题数", s.issue_count || 0, "临床问题行"],
+        ["高风险", high, "需优先复核"],
+        ["PubMed", s.total_pubmed_edges || 0, "召回边"],
+        ["PDF/指南", s.total_pdf_evidence || 0, "召回证据"],
+        ["实体", String(linked.pubmed_count || 0) + " / " + String(linked.pdf_count || 0), "PubMed / PDF"]
+      ].map(item =>
+        "<div class=\"stat\"><span>" + h(item[0]) + "</span><strong>" + h(item[1]) +
+        "</strong><span>" + h(item[2]) + "</span></div>"
+      ).join("");
+    }
+
+    function renderIssueList() {
+      const rows = filteredRows();
+      els.issueCount.textContent = String(rows.length) + " / " + String(rowsForCase().length);
+      if (!rows.length) {
+        els.issueList.innerHTML = "<div class=\"empty-list\">无匹配问题。</div>";
+        state.issueId = "";
+        return;
+      }
+      if (!state.issueId || !rows.some(row => row.issue_id === state.issueId)) {
+        state.issueId = rows[0].issue_id;
+      }
+      els.issueList.innerHTML = rows.map(row => {
+        const active = row.issue_id === state.issueId ? " active" : "";
+        const pubmed = Number(row.pubmed_edge_count || 0);
+        const pdf = Number(row.pdf_evidence_count || 0);
+        return "<button class=\"issue-item" + active + "\" data-issue=\"" + h(row.issue_id) + "\">" +
+          "<div class=\"issue-top\"><div class=\"issue-title\">" + h(row.clinical_issue) + "</div>" +
+          "<span class=\"badge " + riskClass(row.risk_level) + "\">" + h(row.risk_level) + "</span></div>" +
+          "<div class=\"issue-fact\">" + h(shortText(row.patient_fact, 96)) + "</div>" +
+          "<div class=\"mini-metrics\">" +
+          "<span class=\"badge source-pubmed\">PubMed " + h(pubmed) + "</span>" +
+          "<span class=\"badge source-pdf\">PDF " + h(pdf) + "</span>" +
+          "</div></button>";
+      }).join("");
+      els.issueList.querySelectorAll("[data-issue]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.issueId = btn.getAttribute("data-issue") || "";
+          state.activeEvidence = -1;
+          render();
+        });
+      });
+    }
+
+    function selectedRow() {
+      const rows = rowsForCase();
+      return rows.find(row => row.issue_id === state.issueId) || filteredRows()[0] || rows[0] || null;
+    }
+
+    function evidenceMarkup(row) {
+      const evidence = row.top_evidence || [];
+      if (!evidence.length) {
+        return "<div class=\"empty-list\">未召回可展示证据。</div>";
+      }
+      return evidence.map((item, idx) => {
+        const active = idx === state.activeEvidence ? " active" : "";
+        return "<button class=\"evidence-item" + active + "\" data-evidence=\"" + idx + "\">" +
+          "<div class=\"mini-metrics\">" +
+          "<span class=\"badge " + sourceClass(item.source) + "\">" + h(item.source || "PDF") + "</span>" +
+          "<span class=\"badge\">" + h(item.tier || "tier") + "</span>" +
+          "<span class=\"badge\">" + h(item.role || "role") + "</span></div>" +
+          "<div class=\"triple\">" + h(item.triple) + "</div>" +
+          "<div class=\"snippet\">" + h(item.snippet) + "</div></button>";
+      }).join("");
+    }
+
+    function renderDetail() {
+      const row = selectedRow();
+      if (!row) {
+        els.detail.innerHTML = "<div class=\"empty-list\">无可展示问题。</div>";
+        return;
+      }
+      const missing = String(row.missing_information || "").split("；").filter(Boolean);
+      els.detail.innerHTML =
+        "<div class=\"issue-header\">" +
+          "<div><h1>" + h(row.clinical_issue) + "</h1><p>" + h(row.agent_judgment) + "</p></div>" +
+          "<div class=\"mini-metrics\">" +
+            "<span class=\"badge " + riskClass(row.risk_level) + "\">风险 " + h(row.risk_level) + "</span>" +
+            "<span class=\"badge source-pubmed\">PubMed " + h(row.pubmed_edge_count || 0) + "</span>" +
+            "<span class=\"badge source-pdf\">PDF " + h(row.pdf_evidence_count || 0) + "</span>" +
+          "</div></div>" +
+        "<div class=\"section-grid\">" +
+          "<section class=\"section\"><div class=\"section-title\"><i data-lucide=\"clipboard-list\"></i>决策对齐</div>" +
+            "<div class=\"kv\">" +
+              "<div class=\"kv-row\"><label>患者事实</label><div>" + h(row.patient_fact) + "</div></div>" +
+              "<div class=\"kv-row\"><label>证据来源</label><div>" + h(row.evidence_source) + "</div></div>" +
+              "<div class=\"kv-row\"><label>缺失信息</label><div>" + h(missing.join("；") || "无") + "</div></div>" +
+              "<div class=\"kv-row\"><label>任务</label><div>" + h(row.task_id) + "</div></div>" +
+            "</div></section>" +
+          "<section class=\"section\"><div class=\"section-title\"><i data-lucide=\"git-branch\"></i>证据三元组</div>" +
+            "<div class=\"graph-wrap\"><div id=\"issue-graph\"></div><div id=\"empty-graph\" class=\"empty-graph\"></div></div></section>" +
+        "</div>" +
+        "<section class=\"section\"><div class=\"section-title\"><i data-lucide=\"book-open\"></i>证据片段</div>" +
+          "<div id=\"evidence-list\" class=\"evidence-list\">" + evidenceMarkup(row) + "</div></section>";
+
+      const list = document.getElementById("evidence-list");
+      if (list) {
+        list.querySelectorAll("[data-evidence]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.activeEvidence = Number(btn.getAttribute("data-evidence"));
+            renderDetail();
+            renderRightPanel();
+            if (window.lucide) window.lucide.createIcons();
+          });
+        });
+      }
+      renderGraph(row);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function graphElements(row) {
+      const evidence = row.top_evidence || [];
+      const nodes = new Map();
+      const edges = [];
+      evidence.forEach((item, idx) => {
+        const triple = parseTriple(item.triple);
+        const sourceId = "n" + triple.source;
+        const targetId = "n" + triple.target;
+        nodes.set(sourceId, { data: { id: sourceId, label: triple.source, kind: sourceClass(item.source) } });
+        nodes.set(targetId, { data: { id: targetId, label: triple.target, kind: sourceClass(item.source) } });
+        edges.push({
+          data: {
+            id: "e" + String(idx),
+            source: sourceId,
+            target: targetId,
+            label: triple.predicate,
+            sourceKind: sourceClass(item.source),
+            active: idx === state.activeEvidence ? "yes" : "no"
+          }
+        });
+      });
+      return Array.from(nodes.values()).concat(edges);
+    }
+
+    function renderGraph(row) {
+      const container = document.getElementById("issue-graph");
+      const empty = document.getElementById("empty-graph");
+      if (!container || !empty) return;
+      if (cy) {
+        cy.destroy();
+        cy = null;
+      }
+      const elements = graphElements(row);
+      if (!elements.length || typeof cytoscape === "undefined") {
+        empty.textContent = "未召回可展示证据。";
+        container.style.display = "none";
+        return;
+      }
+      empty.textContent = "";
+      container.style.display = "block";
+      cy = cytoscape({
+        container,
+        elements,
+        layout: { name: "cose", animate: false, padding: 28, nodeRepulsion: 5200, idealEdgeLength: 120 },
+        style: [
+          {
+            selector: "node",
+            style: {
+              "background-color": "#f9fbfb",
+              "border-color": "#22736f",
+              "border-width": 2,
+              "label": "data(label)",
+              "font-size": 11,
+              "font-family": "Microsoft YaHei, Segoe UI, sans-serif",
+              "color": "#18212a",
+              "text-wrap": "wrap",
+              "text-max-width": 120,
+              "text-valign": "center",
+              "text-halign": "center",
+              "width": 54,
+              "height": 54
+            }
+          },
+          {
+            selector: "edge",
+            style: {
+              "curve-style": "bezier",
+              "target-arrow-shape": "triangle",
+              "target-arrow-color": "#78858f",
+              "line-color": "#9aa6ae",
+              "width": 2,
+              "label": "data(label)",
+              "font-size": 9,
+              "color": "#3b4750",
+              "text-background-color": "#ffffff",
+              "text-background-opacity": 0.92,
+              "text-background-padding": 3
+            }
+          },
+          {
+            selector: "edge[active = 'yes']",
+            style: {
+              "line-color": "#b0443e",
+              "target-arrow-color": "#b0443e",
+              "width": 4,
+              "z-index": 10
+            }
+          }
+        ]
+      });
+      cy.on("tap", "edge", evt => {
+        const id = String(evt.target.id()).replace("e", "");
+        state.activeEvidence = Number(id);
+        renderDetail();
+        renderRightPanel();
+      });
+    }
+
+    function renderRightPanel() {
+      const c = currentCase();
+      const row = selectedRow();
+      const patient = c.patient || {};
+      const missing = row ? String(row.missing_information || "").split("；").filter(Boolean) : [];
+      const facts = rowsForCase().map(item =>
+        "<div class=\"fact-pill\"><strong>" + h(item.clinical_issue) + "</strong>" + h(item.patient_fact) + "</div>"
+      ).join("");
+      const missingMarkup = missing.length ? missing.map(item =>
+        "<button class=\"missing-item\" data-missing=\"" + h(item) + "\"><i data-lucide=\"square\"></i><span>" + h(item) + "</span></button>"
+      ).join("") : "<div class=\"empty-list\">无缺失信息。</div>";
+      const constraints = (c.usage_constraints || []).map(item =>
+        "<div class=\"constraint-item\">" + h(item) + "</div>"
+      ).join("");
+
+      els.right.innerHTML =
+        "<section class=\"side-section\"><h3><i data-lucide=\"user-round\"></i>病例</h3><div class=\"side-body\">" +
+          "<div class=\"fact-pill\"><strong>姓名</strong>" + h(patient.name || c.case_name || c.case_id) + "</div>" +
+          "<div class=\"fact-pill\"><strong>年龄/性别</strong>" + h([patient.age, patient.sex].filter(Boolean).join(" / ") || "未提供") + "</div>" +
+          "<div class=\"fact-pill\"><strong>来源</strong>" + h(c.case_file || c.json_file || "") + "</div>" +
+        "</div></section>" +
+        "<section class=\"side-section\"><h3><i data-lucide=\"list-checks\"></i>当前缺失信息</h3><div class=\"side-body\">" + missingMarkup + "</div></section>" +
+        "<section class=\"side-section\"><h3><i data-lucide=\"shield-alert\"></i>使用边界</h3><div class=\"side-body\">" + constraints + "</div></section>" +
+        "<section class=\"side-section\"><h3><i data-lucide=\"file-text\"></i>患者事实</h3><div class=\"side-body\">" + facts + "</div></section>";
+
+      els.right.querySelectorAll("[data-missing]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("checked");
+          const icon = btn.querySelector("svg");
+          if (icon) {
+            icon.setAttribute("data-lucide", btn.classList.contains("checked") ? "check-square" : "square");
+            if (window.lucide) window.lucide.createIcons();
+          }
+        });
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function showToast(text) {
+      els.toast.textContent = text;
+      els.toast.classList.add("show");
+      window.setTimeout(() => els.toast.classList.remove("show"), 1600);
+    }
+
+    function copyCurrentIssue() {
+      const row = selectedRow();
+      if (!row) return;
+      const text = [
+        row.clinical_issue,
+        "患者事实：" + row.patient_fact,
+        "Agent判断：" + row.agent_judgment,
+        "证据来源：" + row.evidence_source,
+        "缺失信息：" + row.missing_information,
+        "风险级别：" + row.risk_level
+      ].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已复制当前问题摘要。")).catch(() => showToast("复制失败。"));
+      } else {
+        showToast("当前浏览器不支持复制。");
+      }
+    }
+
+    function render() {
+      renderSummary();
+      renderIssueList();
+      renderDetail();
+      renderRightPanel();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function bindEvents() {
+      renderCaseSelect();
+      els.caseSelect.addEventListener("change", () => {
+        state.caseId = els.caseSelect.value;
+        state.issueId = "";
+        state.activeEvidence = -1;
+        render();
+      });
+      els.query.addEventListener("input", () => {
+        state.query = els.query.value;
+        state.issueId = "";
+        state.activeEvidence = -1;
+        render();
+      });
+      els.riskFilter.addEventListener("change", () => {
+        state.risk = els.riskFilter.value;
+        state.issueId = "";
+        state.activeEvidence = -1;
+        render();
+      });
+      els.sourceFilter.addEventListener("change", () => {
+        state.source = els.sourceFilter.value;
+        state.issueId = "";
+        state.activeEvidence = -1;
+        render();
+      });
+      els.reset.addEventListener("click", () => {
+        state.query = "";
+        state.risk = "all";
+        state.source = "all";
+        state.issueId = "";
+        state.activeEvidence = -1;
+        els.query.value = "";
+        els.riskFilter.value = "all";
+        els.sourceFilter.value = "all";
+        render();
+      });
+      els.copy.addEventListener("click", copyCurrentIssue);
+    }
+
+    bindEvents();
+    render();
+  </script>
+</body>
+</html>

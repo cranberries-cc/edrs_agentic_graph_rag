@@ -1,0 +1,133 @@
+{
+  "case_file": "患者A_透析前诊疗资料与处方总结.md",
+  "pubmed": {
+    "entity_count": 20,
+    "task_count": 6,
+    "graph_edge_count": 140,
+    "context_count": 28,
+    "task_edge_counts": {
+      "risk_prognosis": 12,
+      "dialysis_prescription": 12,
+      "anemia": 6,
+      "electrolyte_ckd_mbd": 5,
+      "vascular_access": 12,
+      "anticoagulation_medication": 0
+    }
+  },
+  "pdf": {
+    "entity_count": 17,
+    "task_counts": {
+      "risk_prognosis": 8,
+      "dialysis_prescription": 8,
+      "anemia": 8,
+      "electrolyte_ckd_mbd": 8,
+      "vascular_access": 8,
+      "anticoagulation_medication": 8
+    },
+    "entities": [
+      {
+        "entity_key": "血清磷",
+        "entity_name": "血清磷",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "血磷"
+      },
+      {
+        "entity_key": "血清钙",
+        "entity_name": "血清钙",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "Ca"
+      },
+      {
+        "entity_key": "血红蛋白",
+        "entity_name": "血红蛋白",
+        "entity_type": "Biomarker_LabIndicator",
+        "matched_text": "血红蛋白"
+      },
+      {
+        "entity_key": "慢性肾脏病",
+        "entity_name": "慢性肾脏病",
+        "entity_type": "Disease",
+        "matched_text": "慢性肾功能不全"
+      },
+      {
+        "entity_key": "糖尿病",
+        "entity_name": "糖尿病",
+        "entity_type": "Disease",
+        "matched_text": "2型糖尿病"
+      },
+      {
+        "entity_key": "肾性贫血",
+        "entity_name": "肾性贫血",
+        "entity_type": "Disease",
+        "matched_text": "慢性肾脏病贫血"
+      },
+      {
+        "entity_key": "血管通路狭窄",
+        "entity_name": "血管通路狭窄",
+        "entity_type": "Disease",
+        "matched_text": "血管通路"
+      },
+      {
+        "entity_key": "贫血",
+        "entity_name": "贫血",
+        "entity_type": "Disease",
+        "matched_text": "贫血"
+      },
+      {
+        "entity_key": "高血压",
+        "entity_name": "高血压",
+        "entity_type": "Disease",
+        "matched_text": "肾性高血压"
+      },
+      {
+        "entity_key": "促红细胞生成素",
+        "entity_name": "促红细胞生成素",
+        "entity_type": "Drug_Chemical",
+        "matched_text": "人促红素"
+      },
+      {
+        "entity_key": "肝素",
+        "entity_name": "肝素",
+        "entity_type": "Drug_Chemical",
+        "matched_text": "低分子量肝素钠"
+      },
+      {
+        "entity_key": "出血",
+        "entity_name": "出血",
+        "entity_type": "Outcome",
+        "matched_text": "出血"
+      },
+      {
+        "entity_key": "动静脉内瘘",
+        "entity_name": "动静脉内瘘",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "左前臂动静脉内瘘"
+      },
+      {
+        "entity_key": "维持性血液透析",
+        "entity_name": "维持性血液透析",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "维持性血液透析"
+      },
+      {
+        "entity_key": "血液透析",
+        "entity_name": "血液透析",
+        "entity_type": "Procedure_Treatment",
+        "matched_text": "血液透析"
+      },
+      {
+        "entity_key": "容量负荷",
+        "entity_name": "容量负荷",
+        "entity_type": "RiskFactor_Exposure",
+        "matched_text": "容量负荷"
+      },
+      {
+        "entity_key": "左卡尼汀",
+        "entity_name": "左卡尼汀",
+        "entity_type": "Unknown",
+        "matched_text": "左卡尼汀注射液"
+      }
+    ]
+  },
+  "report_file": "14_patientA_agentic_graph_rag_with_pdf_report.md"
+}
